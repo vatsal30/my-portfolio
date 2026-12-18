@@ -3,20 +3,20 @@ import { Github, Linkedin, Mail } from "lucide-react";
 import LLMWrapper from "@/components/LLMWrapper";
 
 export const metadata = {
-    title: "About | Vatsal Vora",
+    title: "About",
     description: "About Vatsal Vora - Senior Software Engineer",
 };
 
 export default function AboutPage() {
     return (
-        <LLMWrapper llmContent={"# About Me\n\nFull-Stack Engineer | Product Architect with 5 years of experience. I build products that work under pressure. My background is rooted in engineering and distributed systems. Superpower: Debugging."}>
+        <LLMWrapper llmContent={"# About Me\n\nSenior Software Engineer (backend, distributed systems and applied AI) with 5 years of experience. I build products that work under pressure. My background is rooted in engineering and distributed systems. Superpower: Debugging."}>
             <div className="container mx-auto px-4 max-w-5xl pt-32 pb-16 space-y-12 min-h-[80vh]">                
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-zinc-200 dark:border-zinc-800 pb-10">
                     <h1 className="text-4xl md:text-5xl font-black text-zinc-900 dark:text-zinc-100 tracking-tighter">
                         About Me
                     </h1>
-                    <div className="px-4 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 text-xs font-mono text-zinc-600">
-                        Full-Stack Engineer | Product Architect
+                    <div className="px-4 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+                        Senior Software Engineer | Backend, Distributed Systems &amp; Applied AI
                     </div>
                 </div>
 
