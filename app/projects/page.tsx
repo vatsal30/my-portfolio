@@ -1,18 +1,18 @@
 import { Github } from "lucide-react";
-import Link from "next/link";
 
 import { featuredProjects } from "@/content/projects";
 import GithubCalendarWidget from "@/components/GithubCalendarWidget";
 import LLMWrapper from "@/components/LLMWrapper";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectLink } from "@/components/ProjectLink";
 
 export const metadata = {
-    title: "Projects | My Portfolio",
+    title: "Projects",
     description: "A collection of my open-source projects and GitHub activity.",
 };
 
 export default async function ProjectsPage() {
-    const githubUsername = "vatsal30"; // Replace with your actual GitHub username
+    const githubUsername = "vatsal30";
 
     const llmMarkdown = `
 # Projects & Open Source Activity
@@ -26,7 +26,7 @@ The activity heatmap below is rendered dynamically using the 'react-github-calen
 The featured repositories below are mapped from a local TypeScript configuration file ('content/projects.ts'). This approach ensures type-safe rendering of project data, including rich metadata such as deployed URLs and required Technology Stack arrays (e.g., Next.js, Python, Tailwind, AWS).
 
 *Here is the raw data dump of my featured projects:*
-${featuredProjects.map(repo => `- **${repo.title}**: ${repo.description || "No description"} (Tech Stack: ${repo.tech.join(", ")})`).join('\n')}
+${featuredProjects.map(repo => `- **${repo.title}**: ${repo.description || "No description"} (Tech Stack: ${repo.tech.join(", ")})${repo.href ? ` Live: ${repo.href}` : ""}`).join('\n')}
   `;
 
     return (
@@ -43,7 +43,7 @@ ${featuredProjects.map(repo => `- **${repo.title}**: ${repo.description || "No d
                 <section className="space-y-6">
                     <div className="flex items-center justify-between">
                         <h2 className="text-2xl font-bold flex items-center gap-2">
-                            <Github size={24} />
+                            <Github size={24} aria-hidden="true" />
                             GitHub Activity
                         </h2>
                     </div>
@@ -57,14 +57,9 @@ ${featuredProjects.map(repo => `- **${repo.title}**: ${repo.description || "No d
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 w-full">
                         {featuredProjects.length > 0 ? (
                             featuredProjects.map((repo, idx) => (
-                                <Link 
-                                    key={idx}
-                                    href={repo.link} 
-                                    target="_blank" 
-                                    className="block w-full outline-none focus:ring-2 focus:ring-purple-500 rounded-2xl h-full"
-                                >
+                                <ProjectLink key={idx} project={repo}>
                                     <ProjectCard project={repo} />
-                                </Link>
+                                </ProjectLink>
                             ))
                         ) : (
                             <div className="col-span-full py-12 text-center text-zinc-600 dark:text-zinc-400 border border-dashed border-zinc-300 dark:border-zinc-700 rounded-2xl">
