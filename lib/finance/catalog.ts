@@ -1,4 +1,13 @@
-export type CalculatorSlug = "sip" | "goal-sip" | "swp" | "fi-number" | "budget" | "corpus-by-age";
+export type CalculatorSlug =
+  | "sip"
+  | "goal-sip"
+  | "swp"
+  | "fi-number"
+  | "budget"
+  | "corpus-by-age"
+  | "emergency-fund"
+  | "emi"
+  | "rent-vs-buy";
 
 export interface CalculatorMeta {
   slug: CalculatorSlug;
@@ -12,7 +21,7 @@ export interface CalculatorMeta {
 
 export const FINANCE_BASE_PATH = "/toolkit/finance";
 
-/** Ordered as one flow: budget → invest → goals → corpus → FI number → drawdown. */
+/** Ordered as one flow: budget → safety net → invest → goals → corpus → FI number → drawdown, then the big loan decisions. */
 export const calculators: CalculatorMeta[] = [
   {
     slug: "budget",
@@ -20,6 +29,13 @@ export const calculators: CalculatorMeta[] = [
     short: "Budget",
     question: "Where does my monthly income go?",
     description: "Split take-home pay into needs, wants and savings and check it against the 50/30/20 rule.",
+  },
+  {
+    slug: "emergency-fund",
+    title: "Emergency fund",
+    short: "Emergency fund",
+    question: "How big should my emergency fund be?",
+    description: "Size a safety net from your monthly essentials and see how long it takes to fill it.",
   },
   {
     slug: "sip",
@@ -55,6 +71,20 @@ export const calculators: CalculatorMeta[] = [
     short: "SWP",
     question: "How long will my corpus last?",
     description: "Monthly withdrawals that rise with inflation, drawn from a corpus that keeps earning.",
+  },
+  {
+    slug: "emi",
+    title: "Loan EMI and prepayment",
+    short: "EMI",
+    question: "What will my loan cost, and what does prepaying save?",
+    description: "EMI, total interest and a yearly schedule, plus how much an extra monthly payment saves.",
+  },
+  {
+    slug: "rent-vs-buy",
+    title: "Rent vs buy",
+    short: "Rent vs buy",
+    question: "Should I rent or buy a home?",
+    description: "Compare net worth if you buy with a home loan vs rent and invest the difference.",
   },
 ];
 

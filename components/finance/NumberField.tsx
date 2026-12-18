@@ -9,7 +9,7 @@ interface NumberFieldProps {
   value: string;
   onChange: (value: string) => void;
   /** "inr" shows ₹ and a grouped hint (1,00,000 · ₹1 L); "pct" shows %; "years" shows yrs. */
-  unit?: "inr" | "pct" | "years" | "age" | "times";
+  unit?: "inr" | "pct" | "years" | "months" | "age" | "times";
   min: number;
   max: number;
   step?: number;
@@ -23,6 +23,7 @@ const unitSuffix: Record<NonNullable<NumberFieldProps["unit"]>, string> = {
   inr: "",
   pct: "%",
   years: "yrs",
+  months: "mo",
   age: "yrs",
   times: "×",
 };

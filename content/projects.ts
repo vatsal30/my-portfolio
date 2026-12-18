@@ -16,7 +16,7 @@ export const featuredProjects: Project[] = [
   {
     title: "Finance Calculators",
     description:
-      "Six personal finance calculators for India (SIP, goal SIP, SWP, FI number, 50/30/20 budget, corpus by age) with lakh/crore formatting and inflation-adjusted results.",
+      "Nine personal finance calculators for India (SIP, goal SIP, SWP, FI number, 50/30/20 budget, corpus by age, emergency fund, loan EMI with prepayment, rent vs buy) with lakh/crore formatting and inflation-adjusted results.",
     tech: ["TypeScript", "Next.js", "Vitest", "Tailwind CSS"],
     link: "https://github.com/vatsal30/my-portfolio",
     href: "/toolkit/finance",

@@ -8,6 +8,9 @@ import { GoalSipCalculator } from "@/components/finance/calculators/GoalSipCalcu
 import { CorpusByAgeCalculator } from "@/components/finance/calculators/CorpusByAgeCalculator";
 import { FiNumberCalculator } from "@/components/finance/calculators/FiNumberCalculator";
 import { SwpCalculator } from "@/components/finance/calculators/SwpCalculator";
+import { EmergencyFundCalculator } from "@/components/finance/calculators/EmergencyFundCalculator";
+import { EmiCalculator } from "@/components/finance/calculators/EmiCalculator";
+import { RentVsBuyCalculator } from "@/components/finance/calculators/RentVsBuyCalculator";
 import { calculatorHref, calculators, type CalculatorSlug } from "@/lib/finance/catalog";
 
 const components: Record<CalculatorSlug, React.ComponentType> = {
@@ -17,6 +20,9 @@ const components: Record<CalculatorSlug, React.ComponentType> = {
   "corpus-by-age": CorpusByAgeCalculator,
   "fi-number": FiNumberCalculator,
   swp: SwpCalculator,
+  "emergency-fund": EmergencyFundCalculator,
+  emi: EmiCalculator,
+  "rent-vs-buy": RentVsBuyCalculator,
 };
 
 type Params = { slug: string };

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Calculator, CalendarClock, Flag, PiggyBank, TrendingUp, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Calculator, CalendarClock, Flag, Home, Landmark, LifeBuoy, PiggyBank, TrendingUp, Wallet } from "lucide-react";
 import LLMWrapper from "@/components/LLMWrapper";
 import { Disclaimer } from "@/components/finance/CalculatorLayout";
 import { calculatorHref, calculators, type CalculatorSlug } from "@/lib/finance/catalog";
@@ -8,7 +8,7 @@ import { calculatorHref, calculators, type CalculatorSlug } from "@/lib/finance/
 export const metadata: Metadata = {
   title: "Personal finance calculators (India, ₹)",
   description:
-    "SIP, goal SIP, SWP, FI number, 50/30/20 budget and corpus-by-age calculators with Indian number formatting and inflation-adjusted results. Runs in your browser, stores nothing.",
+    "SIP, goal SIP, SWP, FI number, 50/30/20 budget, corpus-by-age, emergency fund, loan EMI and rent-vs-buy calculators with Indian number formatting and inflation-adjusted results. Runs in your browser, stores nothing.",
   alternates: { canonical: "/toolkit/finance" },
 };
 
@@ -19,6 +19,9 @@ const icons: Record<CalculatorSlug, React.ComponentType<{ size?: number; "aria-h
   "corpus-by-age": CalendarClock,
   "fi-number": PiggyBank,
   swp: Calculator,
+  "emergency-fund": LifeBuoy,
+  emi: Landmark,
+  "rent-vs-buy": Home,
 };
 
 const llmContent = `# Personal finance calculators (India, ₹)
@@ -60,7 +63,7 @@ export default function FinanceIndexPage() {
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-purple-100 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300">
                       <Icon size={20} aria-hidden />
                     </span>
-                    <span className="font-mono text-xs text-zinc-400 dark:text-zinc-600">0{idx + 1}</span>
+                    <span className="font-mono text-xs text-zinc-400 dark:text-zinc-600">{String(idx + 1).padStart(2, "0")}</span>
                   </div>
                   <h2 className="mt-5 text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">{c.title}</h2>
                   <p className="mt-1 text-sm font-medium text-purple-700 dark:text-purple-300">{c.question}</p>

@@ -203,4 +203,28 @@ export const SERIES = {
     strokeClass: "stroke-zinc-400 dark:stroke-zinc-500",
     swatchClass: "bg-zinc-400 dark:bg-zinc-500",
   },
+  balanceBase: {
+    name: "Balance, regular EMI",
+    fillClass: "fill-zinc-400",
+    strokeClass: "stroke-zinc-400 dark:stroke-zinc-500",
+    swatchClass: "bg-zinc-400 dark:bg-zinc-500",
+  },
+  balanceExtra: {
+    name: "Balance, with extra payment",
+    fillClass: "fill-purple-500",
+    strokeClass: "stroke-purple-600 dark:stroke-purple-400",
+    swatchClass: "bg-purple-500",
+  },
+  buy: {
+    name: "Buy: home equity + investments",
+    fillClass: "fill-purple-500",
+    strokeClass: "stroke-purple-600 dark:stroke-purple-400",
+    swatchClass: "bg-purple-500",
+  },
+  rent: {
+    name: "Rent and invest the difference",
+    fillClass: "fill-emerald-500",
+    strokeClass: "stroke-emerald-600 dark:stroke-emerald-400",
+    swatchClass: "bg-emerald-500",
+  },
 } satisfies Record<string, Series>;
