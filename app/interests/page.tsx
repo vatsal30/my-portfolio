@@ -8,11 +8,13 @@ import { getSpotifyTopTracks } from "@/lib/spotify";
 import { getTmdbRecentlyWatched } from "@/lib/tmdb";
 import { getAniListCurrentlyWatching } from "@/lib/anilist";
 import MediaGrid, { MediaItem } from "@/components/MediaGrid";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-    title: "Interests & Tracker | My Portfolio",
-    description: "What I'm currently listening to, watching, and playing.",
-};
+export const metadata = pageMetadata({
+    path: "/interests",
+    title: "Interests & Tracker",
+    description: "What Vatsal Vora is currently listening to, watching and playing.",
+});
 
 
 // --- Local File Fetcher ---

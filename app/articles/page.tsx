@@ -3,13 +3,15 @@ import { getBlogList } from "@/lib/blog";
 import { type NoteMeta } from "@/lib/github";
 import LLMWrapper from "@/components/LLMWrapper";
 import NotesList from "@/components/NotesList";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 3600;
 
-export const metadata = {
-    title: "Articles | Vatsal Vora",
-    description: "Long-form articles and engineering deep dives.",
-};
+export const metadata = pageMetadata({
+    path: "/articles",
+    title: "Articles",
+    description: "Long-form articles and engineering deep dives by Vatsal Vora.",
+});
 
 export default async function ArticlesPage() {
     let articles: NoteMeta[] = [];

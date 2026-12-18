@@ -9,6 +9,7 @@ import Image from "next/image";
 import ReadingProgress from "@/components/ReadingProgress";
 import CopyCodeButtons from "@/components/CopyCodeButtons";
 import "@/styles/markdown.css";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -28,10 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
     const { data } = matter(content);
 
-    return {
-        title: `${data.title || slug.replace(/-/g, " ")} | Vector Builds`,
-        description: data.excerpt || `Read article ${slug}`,
-    };
+    const title = String(data.title || slug.replace(/-/g, " "));
+    const description = String(data.excerpt || `An article by Vatsal Vora: ${title}.`);
+    return pageMetadata({ path: `/articles/${slug}`, title, description });
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {

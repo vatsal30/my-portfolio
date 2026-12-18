@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { Github, Linkedin, Mail } from "lucide-react";
 import LLMWrapper from "@/components/LLMWrapper";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
+    path: "/about",
     title: "About",
-    description: "About Vatsal Vora - Senior Software Engineer",
-};
+    description: "About Vatsal Vora, a software engineer in Pune, India, working on backend and distributed systems, real-time platforms and applied AI.",
+});
 
 export default function AboutPage() {
     return (

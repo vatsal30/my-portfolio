@@ -3,13 +3,15 @@ import { BookOpen } from "lucide-react";
 import { getNotesList, type NoteMeta } from "@/lib/github";
 import LLMWrapper from "@/components/LLMWrapper";
 import NotesList from "@/components/NotesList";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 3600;
 
-export const metadata = {
-    title: "Digital Garden | My Portfolio",
-    description: "My personal digital garden where I share notes and thoughts.",
-};
+export const metadata = pageMetadata({
+    path: "/notes",
+    title: "Digital Garden",
+    description: "Vatsal Vora's digital garden: short notes and thoughts on engineering and learning.",
+});
 
 export default async function NotesPage() {
     let notes: NoteMeta[] = [];

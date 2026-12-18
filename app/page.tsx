@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { ArrowRight, Download, Briefcase, Mail, Github, Linkedin, MapPin } from "lucide-react";
@@ -7,6 +8,7 @@ import LLMWrapper from "@/components/LLMWrapper";
 import { HeroInteractive } from "@/components/HeroInteractive";
 import { FadeIn, HeroFadeIn } from "@/components/ui/FadeIn";
 import { LiveTimeIST } from "@/components/LiveTimeIST";
+import { SITE_URL } from "@/lib/seo";
 
 const CareerTabs = dynamic(() => import('@/components/CareerTabs').then(mod => mod.CareerTabs));
 const InfiniteMovingCards = dynamic(() => import('@/components/ui/InfiniteMovingCards').then(mod => mod.InfiniteMovingCards));
@@ -43,9 +45,29 @@ ${highlights.map((h) => `- **${h.value} ${h.label}**: ${h.context}`).join("\n")}
 - Gaming, Anime, Raspberry Pi tinkering, Hardware projects.
 `;
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+// Structured data for search engines. Only facts already shown on this page.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Vatsal Vora",
+  url: SITE_URL,
+  address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
+  knowsAbout: ["Backend engineering", "Distributed systems", "Python", "Applied AI"],
+  sameAs: ["https://github.com/vatsal30", "https://linkedin.com/in/vatsal30", "https://x.com/vatsal30"],
+};
+
 export default function Home() {
   return (
     <LLMWrapper llmContent={llmMarkdown}>
+      <script
+        type="application/ld+json"
+        // JSON.stringify output with "<" escaped so it can't close the script tag.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+      />
       <div className="container mx-auto px-4 max-w-5xl pt-24 pb-16 space-y-32 relative z-10">
         {/* 1. Hero Section V2 (Minimalist) */}
         <section className="min-h-[70vh] flex flex-col justify-center items-center relative w-full overflow-visible py-20 pb-10">

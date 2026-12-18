@@ -12,6 +12,7 @@ import { EmergencyFundCalculator } from "@/components/finance/calculators/Emerge
 import { EmiCalculator } from "@/components/finance/calculators/EmiCalculator";
 import { RentVsBuyCalculator } from "@/components/finance/calculators/RentVsBuyCalculator";
 import { calculatorHref, calculators, type CalculatorSlug } from "@/lib/finance/catalog";
+import { pageMetadata } from "@/lib/seo";
 
 const components: Record<CalculatorSlug, React.ComponentType> = {
   budget: BudgetCalculator,
@@ -41,12 +42,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const meta = find((await params).slug);
   if (!meta) return {};
   const title = `${meta.title} (India, ₹)`;
-  return {
+  return pageMetadata({
+    path: calculatorHref(meta.slug),
     title,
     description: `${meta.question} ${meta.description} Free, runs in your browser, nothing stored.`,
-    alternates: { canonical: calculatorHref(meta.slug) },
-    openGraph: { title, description: meta.description, url: calculatorHref(meta.slug) },
-  };
+    image: "/toolkit/finance/opengraph-image",
+  });
 }
 
 export default async function CalculatorPage({ params }: { params: Promise<Params> }) {

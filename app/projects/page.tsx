@@ -5,11 +5,13 @@ import GithubCalendarWidget from "@/components/GithubCalendarWidget";
 import LLMWrapper from "@/components/LLMWrapper";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectLink } from "@/components/ProjectLink";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
+    path: "/projects",
     title: "Projects",
-    description: "A collection of my open-source projects and GitHub activity.",
-};
+    description: "Projects by Vatsal Vora: open-source work, tools and GitHub activity.",
+});
 
 export default async function ProjectsPage() {
     const githubUsername = "vatsal30";

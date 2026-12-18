@@ -8,6 +8,7 @@ import LLMWrapper from "@/components/LLMWrapper";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import { MarkdownErrorBoundary } from "@/components/MarkdownErrorBoundary";
 import "@/styles/markdown.css";
+import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -24,10 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const notes = await getNotesList();
   const note = notes.find((n) => n.slug === slug);
   const title = note?.title ?? slug.replace(/-/g, " ");
-  return {
-    title: `${title} | My Portfolio`,
-    description: note?.excerpt,
-  };
+  return pageMetadata({ path: `/notes/${slug}`, title, description: note?.excerpt || `A note by Vatsal Vora: ${title}.` });
 }
 
 export default async function NotePage({ params }: { params: Promise<{ slug: string }> }) {
