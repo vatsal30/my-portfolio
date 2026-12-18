@@ -28,6 +28,7 @@ export const careerData: CareerItem[] = [
             { name: "FastAPI", slug: "fastapi" }
         ],
         link: "https://www.hcltech.com/",
+        // TODO(vatsal): LinkedIn logo URLs expire (e=1773878400, March 2026). Add files under public/logos/.
         logo: "https://media.licdn.com/dms/image/v2/C4D0BAQF-RIoeeMTMKQ/company-logo_200_200/company-logo_200_200/0/1664197008219/hcltech_logo?e=1773878400&v=beta&t=T63KwLQh3gX_9Bd-3SfJqIlohR748tLqDWKY0dPj9zc"
     },
     {

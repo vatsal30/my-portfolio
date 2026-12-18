@@ -43,6 +43,7 @@ export const featuredProjects: Project[] = [
     link: "https://github.com/vatsal30/Melanoma-Detection",
     date: "May 2024",
     story:
+      // TODO(vatsal): "Built during college" vs the May 2024 date on this card. Which is right?
       "Built during college — this computer vision pipeline parses thousands of dermoscopic images to spot malignant lesions. Getting recall high enough took weeks of hyperparameter tuning and data augmentation.",
   },
   {

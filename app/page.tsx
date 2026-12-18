@@ -58,6 +58,7 @@ export default function Home() {
               Vatsal Vora
             </h1>
             <p className="text-base md:text-lg font-medium text-zinc-800 dark:text-zinc-200 mb-4 text-balance">
+              {/* TODO(vatsal): confirm the public title; content/career.ts lists "Senior Developer" at HCLTech. */}
               Senior Software Engineer <span className="text-zinc-400 dark:text-zinc-600" aria-hidden="true">·</span>{" "}
               <span className="text-purple-700 dark:text-purple-300">Backend, distributed systems &amp; applied AI</span>
             </p>
