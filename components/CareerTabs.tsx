@@ -49,22 +49,15 @@ export function CareerTabs() {
                         <div className="flex items-center gap-4 mb-4">
                             {/* Logo */}
                             <div className="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 overflow-hidden">
-                                {activeItem.logo ? (
-                                    /* eslint-disable-next-line @next/next/no-img-element */
-                                    <img src={activeItem.logo} alt={activeItem.company} className="w-full h-full object-cover bg-white" />
-                                ) : activeItem.id === "cspit" ? (
-                                    <GraduationCap size={24} />
-                                ) : (
-                                    <Building2 size={24} />
-                                )}
+                                <CompanyLogo key={activeItem.id} src={activeItem.logo} company={activeItem.company} isEducation={activeItem.id === "cspit"} />
                             </div>
 
                             <div>
                                 <h3 className="text-xl md:text-2xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                                     {activeItem.company}
                                     {activeItem.link && (
-                                        <a href={activeItem.link} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-purple-500 transition-colors">
-                                            <Globe size={16} />
+                                        <a href={activeItem.link} target="_blank" rel="noopener noreferrer" aria-label={`${activeItem.company} website (opens in a new tab)`} className="text-zinc-400 hover:text-purple-500 transition-colors">
+                                            <Globe size={16} aria-hidden="true" />
                                         </a>
                                     )}
                                 </h3>
@@ -111,4 +104,25 @@ export function CareerTabs() {
             </div>
         </div>
     );
+}
+
+/** Remote logo with an icon fallback, so an expired or blocked image never shows as broken. */
+function CompanyLogo({ src, company, isEducation }: { src?: string; company: string; isEducation: boolean }) {
+    const [failed, setFailed] = useState(false);
+    if (src && !failed) {
+        return (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+                src={src}
+                alt={`${company} logo`}
+                width={48}
+                height={48}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                onError={() => setFailed(true)}
+                className="w-full h-full object-cover bg-white"
+            />
+        );
+    }
+    return isEducation ? <GraduationCap size={24} aria-hidden="true" /> : <Building2 size={24} aria-hidden="true" />;
 }

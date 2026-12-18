@@ -29,7 +29,9 @@ export const skillsCategories: SkillCategory[] = [
     name: "Backend",
     skills: [
       { name: "FastAPI", slug: "fastapi" },
+      { name: "Django", slug: "django" },
       { name: "Flask", slug: "flask" },
+      { name: "Kafka", slug: "apachekafka" },
     ],
   },
   {
@@ -49,6 +51,8 @@ export const skillsCategories: SkillCategory[] = [
           "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
       },
       { name: "Docker", slug: "docker" },
+      { name: "Kubernetes", slug: "kubernetes" },
+      { name: "Terraform", slug: "terraform" },
       { name: "Git", slug: "git" },
       { name: "GitHub", slug: "github" },
       { name: "GitLab", slug: "gitlab" },
@@ -73,7 +77,7 @@ export const skillsCategories: SkillCategory[] = [
           "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original.svg",
       },
       { name: "LangChain", slug: "langchain" },
-      { name: "LangGraph", slug: "nodedotjs" },
+      { name: "LangGraph", slug: "langchain" },
       {
         name: "OpenAI",
         slug: "openai",
