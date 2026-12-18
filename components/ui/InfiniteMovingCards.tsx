@@ -84,7 +84,7 @@ const TestimonialCard = ({ item }: { item: Testimonial }) => {
                     </span>
                     <Link
                         href={item.linkedinUrl}
-                        target="_blank"
+                        target="_blank" rel="noopener noreferrer"
                         className="p-2 rounded-full bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 hover:bg-purple-100 dark:hover:bg-purple-900/40 transition-colors"
                         title={`Visit ${item.name}'s LinkedIn profile`}
                     >

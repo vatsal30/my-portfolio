@@ -50,7 +50,7 @@ export function SpotifyWidget() {
             >
                 <Link
                     href={data.songUrl || "#"}
-                    target="_blank"
+                    target="_blank" rel="noopener noreferrer"
                     className="flex items-center gap-2 p-1 pr-3 bg-zinc-100 dark:bg-zinc-800 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors group h-10"
                 >
                     <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
