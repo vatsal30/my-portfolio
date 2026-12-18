@@ -95,12 +95,13 @@ export function NumberField({
         step={step}
         value={sliderValue}
         onChange={(e) => onChange(e.target.value)}
-        aria-label={`${label} slider`}
+        // The number box above is the accessible control; the slider is a mouse/touch shortcut.
+        aria-hidden="true"
         tabIndex={-1}
         className="w-full accent-purple-600 h-1.5 cursor-pointer"
       />
       {error && (
-        <p id={errorId} role="alert" className="text-xs text-red-600 dark:text-red-400">
+        <p id={errorId} className="text-xs text-red-600 dark:text-red-400">
           {error}
         </p>
       )}

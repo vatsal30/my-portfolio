@@ -1,10 +1,31 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { formatINRCompact } from "@/lib/finance/format";
 
-const W = 640;
 const H = 260;
 const PAD = { top: 12, right: 12, bottom: 28, left: 64 };
-const innerW = W - PAD.left - PAD.right;
 const innerH = H - PAD.top - PAD.bottom;
+
+/**
+ * Match the SVG's coordinate width to its rendered width, so axis labels stay
+ * at their real 11px on a phone instead of shrinking with the viewBox.
+ */
+function useChartWidth(fallback = 640) {
+  const ref = useRef<HTMLElement>(null);
+  const [width, setWidth] = useState(fallback);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([entry]) => {
+      const w = Math.round(entry.contentRect.width);
+      if (w > 0) setWidth(Math.max(280, Math.min(960, w)));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return { ref, W: width, innerW: width - PAD.left - PAD.right };
+}
 
 export interface Series {
   name: string;
@@ -23,14 +44,14 @@ function niceMax(v: number): number {
   return nice * exp;
 }
 
-function xTickEvery(n: number): number {
-  if (n <= 12) return 1;
-  if (n <= 25) return 2;
-  if (n <= 50) return 5;
-  return 10;
+/** Label every Nth point so x-axis labels (about 36px each) never overlap. */
+function xTickEvery(n: number, innerW: number): number {
+  const fit = Math.max(1, Math.floor(innerW / 36));
+  for (const step of [1, 2, 5, 10, 20]) if (Math.ceil(n / step) <= fit) return step;
+  return 25;
 }
 
-function Grid({ max }: { max: number }) {
+function Grid({ max, W }: { max: number; W: number }) {
   const ticks = [0, 0.25, 0.5, 0.75, 1];
   return (
     <g aria-hidden="true">
@@ -73,16 +94,17 @@ interface StackedBarChartProps {
 
 /** Lightweight responsive SVG stacked bar chart (no chart library). */
 export function StackedBarChart({ data, series, title, summary }: StackedBarChartProps) {
+  const { ref, W, innerW } = useChartWidth();
   if (data.length === 0) return null;
   const max = niceMax(Math.max(...data.map((d) => d.values.reduce((a, b) => a + Math.max(b, 0), 0))));
   const slot = innerW / data.length;
   const barW = Math.max(2, Math.min(28, slot * 0.7));
-  const every = xTickEvery(data.length);
+  const every = xTickEvery(data.length, innerW);
 
   return (
-    <figure className="space-y-3">
+    <figure ref={ref} className="space-y-3">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={`${title}. ${summary}`}>
-        <Grid max={max} />
+        <Grid max={max} W={W} />
         {data.map((d, i) => {
           const x = PAD.left + i * slot + (slot - barW) / 2;
           let acc = 0;
@@ -121,17 +143,18 @@ interface LineChartProps {
 
 /** Lightweight responsive SVG line chart (no chart library). */
 export function LineChart({ labels, lines, title, summary }: LineChartProps) {
+  const { ref, W, innerW } = useChartWidth();
   if (labels.length === 0) return null;
   const max = niceMax(Math.max(...lines.flatMap((l) => l.values.filter(Number.isFinite))));
   const n = labels.length;
   const xAt = (i: number) => PAD.left + (n === 1 ? innerW / 2 : (i / (n - 1)) * innerW);
   const yAt = (v: number) => PAD.top + innerH - (Math.max(v, 0) / max) * innerH;
-  const every = xTickEvery(n);
+  const every = xTickEvery(n, innerW);
 
   return (
-    <figure className="space-y-3">
+    <figure ref={ref} className="space-y-3">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={`${title}. ${summary}`}>
-        <Grid max={max} />
+        <Grid max={max} W={W} />
         {lines.map((l, li) => {
           const pts = l.values.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
           const area = `M ${xAt(0)},${yAt(0)} L ${pts.replaceAll(" ", " L ")} L ${xAt(n - 1)},${PAD.top + innerH} L ${xAt(0)},${PAD.top + innerH} Z`;

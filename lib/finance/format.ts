@@ -22,9 +22,10 @@ export function formatINRCompact(value: number): string {
   if (!Number.isFinite(value)) return "—";
   const abs = Math.abs(value);
   const sign = value < 0 ? "-" : "";
-  const trim = (n: number) => numberFormatter.format(Math.round(n * 100) / 100);
-  if (abs >= CRORE) return `${sign}₹${trim(abs / CRORE)} Cr`;
-  if (abs >= LAKH) return `${sign}₹${trim(abs / LAKH)} L`;
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+  // Pick the unit after rounding, so 99,99,999 shows as "₹1 Cr", not "₹100 L".
+  if (round2(abs / LAKH) >= 100) return `${sign}₹${numberFormatter.format(round2(abs / CRORE))} Cr`;
+  if (abs >= LAKH) return `${sign}₹${numberFormatter.format(round2(abs / LAKH))} L`;
   return formatINR(value);
 }
 

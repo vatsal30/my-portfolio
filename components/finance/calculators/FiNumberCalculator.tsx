@@ -30,6 +30,7 @@ export function FiNumberCalculator() {
 
   return (
     <CalculatorGrid
+      announce={result ? `FI number at retirement ${formatINRCompact(result.targets[0].nominal)}` : undefined}
       inputs={
         <Panel title="Inputs">
           <div className="space-y-5">

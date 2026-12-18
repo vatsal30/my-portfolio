@@ -1,9 +1,22 @@
 /** Two-column calculator layout: inputs on the left, results on the right. */
-export function CalculatorGrid({ inputs, results }: { inputs: React.ReactNode; results: React.ReactNode }) {
+export function CalculatorGrid({
+  inputs,
+  results,
+  announce,
+}: {
+  inputs: React.ReactNode;
+  results: React.ReactNode;
+  /** Short headline read out by screen readers when the result changes. */
+  announce?: string;
+}) {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-start">
       <div className="lg:sticky lg:top-24">{inputs}</div>
-      <div className="space-y-6 min-w-0" aria-live="polite">
+      <div className="space-y-6 min-w-0">
+        {/* Announce only the headline, not the whole chart and table, on each change. */}
+        <p className="sr-only" aria-live="polite" aria-atomic="true">
+          {announce ?? "Fix the highlighted inputs to see results."}
+        </p>
         {results}
       </div>
     </div>

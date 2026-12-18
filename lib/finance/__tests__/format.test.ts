@@ -15,6 +15,12 @@ describe("format", () => {
     expect(formatINRCompact(99_999)).toBe("₹99,999");
   });
 
+  it("switches to crores when lakhs would round up to 100", () => {
+    expect(formatINRCompact(9_999_999)).toBe("₹1 Cr");
+    expect(formatINRCompact(9_994_000)).toBe("₹99.94 L");
+    expect(formatINRCompact(-9_999_999)).toBe("-₹1 Cr");
+  });
+
   it("formats durations", () => {
     expect(formatYearsMonths(200)).toBe("16 years 8 months");
     expect(formatYearsMonths(12)).toBe("1 year");

@@ -33,6 +33,7 @@ export function SipCalculator() {
 
   return (
     <CalculatorGrid
+      announce={result ? `Final value ${formatINRCompact(result.finalValue)}` : undefined}
       inputs={
         <Panel title="Inputs">
           <div className="space-y-5">

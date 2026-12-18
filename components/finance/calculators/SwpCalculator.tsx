@@ -36,6 +36,7 @@ export function SwpCalculator() {
 
   return (
     <CalculatorGrid
+      announce={result ? (result.outlastsHorizon ? `Corpus lasts over ${HORIZON_YEARS} years` : `Corpus lasts ${formatYearsMonths(result.monthsLasted)}`) : undefined}
       inputs={
         <Panel title="Inputs">
           <div className="space-y-5">

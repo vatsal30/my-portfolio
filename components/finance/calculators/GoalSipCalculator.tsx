@@ -34,6 +34,7 @@ export function GoalSipCalculator() {
 
   return (
     <CalculatorGrid
+      announce={result ? `Monthly SIP needed ${formatINR(result.goal.requiredMonthly)}` : undefined}
       inputs={
         <Panel title="Your goal">
           <div className="space-y-5">

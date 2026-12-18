@@ -39,6 +39,7 @@ export function CorpusByAgeCalculator() {
 
   return (
     <CalculatorGrid
+      announce={result && values ? `Corpus at ${values.targetAge}: ${formatINRCompact(result.finalCorpus)}` : undefined}
       inputs={
         <Panel title="Inputs">
           <div className="space-y-5">

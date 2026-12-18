@@ -33,6 +33,7 @@ export function BudgetCalculator() {
 
   return (
     <CalculatorGrid
+      announce={result && values && values.income > 0 ? `${result.checks.filter((c) => c.pass).length} of 3 checks pass` : undefined}
       inputs={
         <Panel title="Monthly money">
           <div className="space-y-5">
