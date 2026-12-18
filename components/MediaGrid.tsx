@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, ChevronDown, ChevronUp, Play, Clock, Sparkles, X } from "lucide-react";
+import { Download, ChevronDown, ChevronUp, Play, Clock, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Focus3DCard } from "./ui/Focus3DCard";
 

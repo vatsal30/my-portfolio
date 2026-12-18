@@ -34,7 +34,7 @@ export const getNowPlaying = async () => {
             },
             cache: 'no-store'
         });
-    } catch (error) {
+    } catch {
         return null;
     }
 };

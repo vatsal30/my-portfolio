@@ -44,7 +44,7 @@ export function Globe({ className }: { className?: string }) {
         // Pune, India coordinates
         { location: [18.5204, 73.8567], size: 0.1 }
       ],
-      onRender: (state: Record<string, any>) => {
+      onRender: (state: Record<string, unknown>) => {
         // Called on every animation frame.
         // `state` will be an empty object, return updated params.
         if (!pointerInteracting.current) {

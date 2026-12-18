@@ -89,7 +89,7 @@ My gaming backlog is maintained in a local 'games.md' file. At build/request tim
                 <header className="space-y-4">
                     <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Interests & Tracking</h1>
                     <p className="text-lg text-zinc-600 dark:text-zinc-400 text-pretty">
-                        A live look at what I'm listening to, watching, and playing right now.
+                        A live look at what I&apos;m listening to, watching, and playing right now.
                     </p>
                 </header>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GitCommitHorizontal, ArrowUpRight } from "lucide-react";
+import { GitCommitHorizontal } from "lucide-react";
 import Link from "next/link";
 
 interface Commit {
@@ -23,7 +23,7 @@ export function GitHubCommitsWidget({ username }: { username: string }) {
         if (!res.ok) throw new Error("Failed to fetch");
         const events = await res.json();
         
-        const pushEvents = events.filter((e: any) => e.type === "PushEvent");
+        const pushEvents = events.filter((e: { type?: string }) => e.type === "PushEvent");
         const recentCommits: Commit[] = [];
         
         for (const event of pushEvents) {

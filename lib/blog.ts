@@ -48,7 +48,7 @@ export async function getBlogList(): Promise<NoteMeta[]> {
     }
 
     const items = await res.json();
-    let blogs: NoteMeta[] = [];
+    const blogs: NoteMeta[] = [];
 
     // Assuming we drop markdown files directly in the root or in a 'posts' folder.
     // For now, let's grab all .md files in the root.
