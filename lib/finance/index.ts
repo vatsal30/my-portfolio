@@ -6,3 +6,6 @@ export * from "./swp";
 export * from "./fiNumber";
 export * from "./budget";
 export * from "./corpusByAge";
+export * from "./emi";
+export * from "./emergencyFund";
+export * from "./rentVsBuy";
