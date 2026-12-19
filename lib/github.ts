@@ -76,7 +76,22 @@ const getHeaders = (isRaw = false) => {
   return headers;
 };
 
-const SKIP_DIRS = new Set(["Private"]);
+/**
+ * Only these vault folders are published. Everything else (plans, trackers,
+ * job search, personal notes, clipped articles, Private/) stays out.
+ */
+const PUBLISHED_PREFIXES = ["Learning/", "Interview Prep/Content/"];
+const EXCLUDED_PREFIXES = ["Learning/Tracking/"];
+
+/** True when a vault path should appear in the public digital garden. */
+export function isPublishedNotePath(path: string): boolean {
+  if (!path.endsWith(".md")) return false;
+  const parts = path.split("/");
+  if (parts.some((p) => p.startsWith("."))) return false;
+  if (parts[parts.length - 1].toUpperCase() === "CLAUDE.MD") return false;
+  if (EXCLUDED_PREFIXES.some((prefix) => path.startsWith(prefix))) return false;
+  return PUBLISHED_PREFIXES.some((prefix) => path.startsWith(prefix));
+}
 
 function extractExcerpt(content: string, maxLength = 200): string {
   return content
@@ -120,14 +135,9 @@ export async function getNotesList(): Promise<NoteMeta[]> {
 
     interface TreeItem { path: string; type: string; }
 
-    const mdFiles = (treeData.tree as TreeItem[]).filter((item) => {
-      if (item.type !== "blob" || !item.path.endsWith(".md")) return false;
-      const parts = item.path.split("/");
-      if (parts.some((p) => p.startsWith("."))) return false;
-      if (SKIP_DIRS.has(parts[0])) return false;
-      if (parts[parts.length - 1].toUpperCase() === "CLAUDE.MD") return false;
-      return true;
-    });
+    const mdFiles = (treeData.tree as TreeItem[]).filter(
+      (item) => item.type === "blob" && isPublishedNotePath(item.path),
+    );
 
     // 2. Fetch all file contents in parallel to extract real frontmatter metadata
     const notes = await Promise.all(
