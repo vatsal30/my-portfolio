@@ -9,3 +9,5 @@ export * from "./corpusByAge";
 export * from "./emi";
 export * from "./emergencyFund";
 export * from "./rentVsBuy";
+export * from "./carAffordability";
+export * from "./xirr";

@@ -7,7 +7,9 @@ export type CalculatorSlug =
   | "corpus-by-age"
   | "emergency-fund"
   | "emi"
-  | "rent-vs-buy";
+  | "rent-vs-buy"
+  | "car"
+  | "xirr";
 
 export interface CalculatorMeta {
   slug: CalculatorSlug;
@@ -21,7 +23,7 @@ export interface CalculatorMeta {
 
 export const FINANCE_BASE_PATH = "/toolkit/finance";
 
-/** Ordered as one flow: budget → safety net → invest → goals → corpus → FI number → drawdown, then the big loan decisions. */
+/** Ordered as one flow: budget → safety net → invest → goals → corpus → FI number → drawdown, then the big purchase decisions, then checking what you earned. */
 export const calculators: CalculatorMeta[] = [
   {
     slug: "budget",
@@ -85,6 +87,20 @@ export const calculators: CalculatorMeta[] = [
     short: "Rent vs buy",
     question: "Should I rent or buy a home?",
     description: "Compare net worth if you buy with a home loan vs rent and invest the difference.",
+  },
+  {
+    slug: "car",
+    title: "Car affordability (20/4/10)",
+    short: "Car",
+    question: "How much car can I afford?",
+    description: "The most a car should cost on your income, and whether a specific car passes the 20/4/10 rule.",
+  },
+  {
+    slug: "xirr",
+    title: "XIRR / actual return",
+    short: "XIRR",
+    question: "What return did my investments actually earn?",
+    description: "Annualised return from dated investments, withdrawals and today's value, the same way XIRR() works in a spreadsheet.",
   },
 ];
 

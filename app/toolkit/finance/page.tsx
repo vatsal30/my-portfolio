@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Calculator, CalendarClock, Flag, Home, Landmark, LifeBuoy, PiggyBank, TrendingUp, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Calculator, CalendarClock, Car, Flag, Home, Landmark, LifeBuoy, Percent, PiggyBank, TrendingUp, Wallet } from "lucide-react";
 import LLMWrapper from "@/components/LLMWrapper";
 import { Disclaimer } from "@/components/finance/CalculatorLayout";
 import { calculatorHref, calculators, type CalculatorSlug } from "@/lib/finance/catalog";
@@ -22,6 +22,8 @@ const icons: Record<CalculatorSlug, React.ComponentType<{ size?: number; "aria-h
   "emergency-fund": LifeBuoy,
   emi: Landmark,
   "rent-vs-buy": Home,
+  car: Car,
+  xirr: Percent,
 };
 
 const llmContent = `# Personal finance calculators (India, ₹)
