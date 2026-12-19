@@ -16,7 +16,7 @@ export const featuredProjects: Project[] = [
   {
     title: "Finance Calculators",
     description:
-      "Nine personal finance calculators for India (SIP, goal SIP, SWP, FI number, 50/30/20 budget, corpus by age, emergency fund, loan EMI with prepayment, rent vs buy) with lakh/crore formatting and inflation-adjusted results.",
+      "Eleven personal finance calculators for India (SIP, goal SIP, SWP, FI number, 50/30/20 budget, corpus by age, emergency fund, loan EMI with prepayment, rent vs buy, car affordability, XIRR) with lakh/crore formatting and inflation-adjusted results.",
     tech: ["TypeScript", "Next.js", "Vitest", "Tailwind CSS"],
     link: "https://github.com/vatsal30/my-portfolio",
     href: "/toolkit/finance",
@@ -41,9 +41,8 @@ export const featuredProjects: Project[] = [
       "A CNN-based melanoma detection model that classifies skin lesions from dermoscopic images with high accuracy.",
     tech: ["Python", "TensorFlow", "Keras", "OpenCV"],
     link: "https://github.com/vatsal30/Melanoma-Detection",
-    date: "May 2024",
+    date: "2020",
     story:
-      // TODO(vatsal): "Built during college" vs the May 2024 date on this card. Which is right?
       "Built during college — this computer vision pipeline parses thousands of dermoscopic images to spot malignant lesions. Getting recall high enough took weeks of hyperparameter tuning and data augmentation.",
   },
   {

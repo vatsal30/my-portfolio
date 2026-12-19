@@ -21,11 +21,12 @@ const LofiWidget = dynamic(() => import('@/components/LofiWidget').then(mod => m
 
 import { testimonialsData } from "@/content/testimonials";
 import { highlights } from "@/content/highlights";
+import { yearsOfExperience } from "@/content/career";
 
 const llmMarkdown = `
 # Vatsal Vora - Senior Software Engineer | Backend, Distributed Systems & Applied AI
 
-I'm a software engineer with 5 years of experience building scalable products that work under pressure, based in Pune, India.
+I'm a software engineer with ${yearsOfExperience()} years of experience building scalable products that work under pressure, based in Pune, India.
 My engineering background is rooted in backend, distributed systems and performance optimization, with ML and LLM work on the side of the stack that ships.
 
 ## Highlights
@@ -34,7 +35,7 @@ ${highlights.map((h) => `- **${h.value} ${h.label}**: ${h.context}`).join("\n")}
 ## Professional Profile
 - **Superpower**: Debugging. The one you call for "impossible" bugs.
 - **Philosophy**: Product-first mindset. Building for users, not just specs.
-- **Experience**: 5 years of building & scaling enterprise-grade applications.
+- **Experience**: ${yearsOfExperience()} years of building & scaling enterprise-grade applications.
 
 ## Technical Skills
 - **Back-end**: Python (Expert), Go, Node.js, FastAPI, Django, SQL, K8s, Docker, AWS.
@@ -80,7 +81,6 @@ export default function Home() {
               Vatsal Vora
             </h1>
             <p className="text-base md:text-lg font-medium text-zinc-800 dark:text-zinc-200 mb-4 text-balance">
-              {/* TODO(vatsal): confirm the public title; content/career.ts lists "Senior Developer" at HCLTech. */}
               Senior Software Engineer <span className="text-zinc-400 dark:text-zinc-600" aria-hidden="true">·</span>{" "}
               <span className="text-purple-700 dark:text-purple-300">Backend, distributed systems &amp; applied AI</span>
             </p>
@@ -111,13 +111,14 @@ export default function Home() {
             {/* Call to Actions - Terminal Style */}
             <div className="flex flex-wrap items-center justify-center gap-4 mt-12">
               <a
-                href="https://x.com/messages/compose?recipient_id=vatsal30"
+                href="https://www.linkedin.com/in/vatsal30/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-semibold transition-all hover:scale-105 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
               >
                 <Briefcase size={14} aria-hidden="true" />
                 <span>Available for Hire</span>
+                <span className="sr-only"> (LinkedIn, opens in a new tab)</span>
               </a>
               <a
                 href="mailto:vatsalds30@gmail.com"
