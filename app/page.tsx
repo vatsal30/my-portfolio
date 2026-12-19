@@ -8,6 +8,7 @@ import LLMWrapper from "@/components/LLMWrapper";
 import { HeroInteractive } from "@/components/HeroInteractive";
 import { FadeIn, HeroFadeIn } from "@/components/ui/FadeIn";
 import { LiveTimeIST } from "@/components/LiveTimeIST";
+import { SectionHeading } from "@/components/SectionHeading";
 import { SITE_URL } from "@/lib/seo";
 
 const CareerTabs = dynamic(() => import('@/components/CareerTabs').then(mod => mod.CareerTabs));
@@ -69,15 +70,16 @@ export default function Home() {
         // JSON.stringify output with "<" escaped so it can't close the script tag.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
       />
-      <div className="container mx-auto px-4 max-w-5xl pt-24 pb-16 space-y-32 relative z-10">
+      <div className="container mx-auto px-4 max-w-5xl pt-24 pb-16 space-y-28 md:space-y-32 relative z-10">
         {/* 1. Hero Section V2 (Minimalist) */}
         <section className="min-h-[70vh] flex flex-col justify-center items-center relative w-full overflow-visible py-20 pb-10">
+          <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-x-[-20%] -top-24 bottom-0 -z-10" />
           <HeroFadeIn className="relative z-10 w-full flex flex-col items-center text-center mt-12 md:mt-0">
             {/* Minimal Portrait with Aura State */}
             <HeroInteractive />
 
             {/* Phonetic Name & Noun */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-zinc-900 dark:text-white mb-4">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-zinc-900 dark:text-white mb-4">
               Vatsal Vora
             </h1>
             <p className="text-base md:text-lg font-medium text-zinc-800 dark:text-zinc-200 mb-4 text-balance">
@@ -114,7 +116,7 @@ export default function Home() {
                 href="https://www.linkedin.com/in/vatsal30/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-semibold transition-all hover:scale-105 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-medium shadow-sm transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-200"
               >
                 <Briefcase size={14} aria-hidden="true" />
                 <span>Available for Hire</span>
@@ -122,7 +124,7 @@ export default function Home() {
               </a>
               <a
                 href="mailto:vatsalds30@gmail.com"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-transparent border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-semibold transition-all hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white/60 dark:bg-zinc-950/60 backdrop-blur-sm text-zinc-700 dark:text-zinc-300 text-sm font-medium transition-colors hover:border-zinc-400 hover:text-zinc-900 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
               >
                 <Mail size={14} aria-hidden="true" />
                 <span>Email Me</span>
@@ -130,7 +132,7 @@ export default function Home() {
               <a
                 href="/resume.pdf"
                 download="Vatsal_Vora_Resume.pdf"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-transparent border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-semibold transition-all hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white/60 dark:bg-zinc-950/60 backdrop-blur-sm text-zinc-700 dark:text-zinc-300 text-sm font-medium transition-colors hover:border-zinc-400 hover:text-zinc-900 dark:hover:border-zinc-500 dark:hover:text-zinc-100"
               >
                 <Download size={14} aria-hidden="true" />
                 <span>Resume</span>
@@ -153,15 +155,20 @@ export default function Home() {
         <section aria-labelledby="highlights-heading" className="-mt-16">
           <FadeIn>
             <h2 id="highlights-heading" className="sr-only">Highlights</h2>
-            <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-              {highlights.map((h) => (
+            <ul className="grid grid-cols-2 md:grid-cols-4 border-y border-zinc-200 dark:border-zinc-800">
+              {highlights.map((h, i) => (
                 <li
                   key={h.label}
-                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-4 md:p-5"
+                  className={[
+                    "px-4 py-6 md:px-6 md:py-7",
+                    i % 2 === 1 ? "border-l border-zinc-200 dark:border-zinc-800" : "",
+                    i >= 2 ? "border-t md:border-t-0 border-zinc-200 dark:border-zinc-800" : "",
+                    i === 2 ? "md:border-l" : "",
+                  ].join(" ")}
                 >
-                  <p className="text-2xl md:text-3xl font-black tracking-tight text-zinc-900 dark:text-white tabular-nums">{h.value}</p>
-                  <p className="mt-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">{h.label}</p>
-                  <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{h.context}</p>
+                  <p className="text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 tabular-nums">{h.value}</p>
+                  <p className="mt-2 text-sm font-medium text-zinc-800 dark:text-zinc-200">{h.label}</p>
+                  <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{h.context}</p>
                 </li>
               ))}
             </ul>
@@ -171,24 +178,20 @@ export default function Home() {
         {/* 3. Career */}
         <section>
           <FadeIn>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-              <div>
-                <span className="text-zinc-600 dark:text-zinc-400 font-mono tracking-widest uppercase text-sm">So Far</span>
-                <h2 className="text-4xl md:text-5xl font-bold mt-1 flex items-center gap-4">
-                  Career
-                </h2>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-sm text-zinc-600 dark:text-zinc-400 font-medium hidden md:block">Need a copy?</span>
+            <SectionHeading
+              index="01"
+              eyebrow="So far"
+              title="Career"
+              action={
                 <a
                   href="/resume.pdf"
                   download="Vatsal_Vora_Resume.pdf"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors shadow-sm"
+                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 text-sm font-medium text-zinc-700 dark:text-zinc-300 transition-colors hover:border-zinc-400 hover:text-zinc-900 dark:hover:border-zinc-600 dark:hover:text-zinc-100"
                 >
-                  <Download size={16} aria-hidden="true" /> Resume
+                  <Download size={14} aria-hidden="true" /> Resume
                 </a>
-              </div>
-            </div>
+              }
+            />
 
             <CareerTabs />
           </FadeIn>
@@ -197,15 +200,19 @@ export default function Home() {
         {/* 4. Projects preview */}
         <section>
           <FadeIn>
-            <div className="flex items-end justify-between mb-8">
-              <h2 className="text-3xl font-bold">Featured Projects</h2>
-              <Link
-                href="/projects"
-                className="hidden md:flex items-center gap-2 text-purple-600 dark:text-purple-400 font-medium hover:gap-3 transition-all"
-              >
-                View all projects <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
+            <SectionHeading
+              index="02"
+              eyebrow="Selected work"
+              title="Featured Projects"
+              action={
+                <Link
+                  href="/projects"
+                  className="hidden md:flex items-center gap-1.5 text-sm font-medium text-purple-700 dark:text-purple-300 hover:gap-2.5 transition-all"
+                >
+                  View all <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              }
+            />
 
             <FeaturedProjects />
 
@@ -221,12 +228,12 @@ export default function Home() {
         {/* 5. Core stack */}
         <section>
           <FadeIn>
-            <div className="mb-10 lg:mb-14">
-              <h2 className="text-3xl lg:text-5xl font-bold tracking-tight mb-4">Core Stack</h2>
-              <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-                I&apos;m a generalist at heart who can build with anything, but here&apos;s the core stack I&apos;ve spent the most time with:
-              </p>
-            </div>
+            <SectionHeading
+              index="03"
+              eyebrow="Tools"
+              title="Core Stack"
+              description={<>I&apos;m a generalist at heart who can build with anything, but here&apos;s the core stack I&apos;ve spent the most time with.</>}
+            />
             <TechStack />
           </FadeIn>
         </section>
@@ -234,12 +241,7 @@ export default function Home() {
         {/* 6. Testimonials */}
         <section>
           <FadeIn>
-            <div className="flex flex-col mb-4">
-              <span className="text-zinc-600 dark:text-zinc-400 font-mono tracking-widest uppercase text-sm">What people say about me</span>
-              <h2 className="text-4xl md:text-5xl font-bold mt-1">
-                Testimonials
-              </h2>
-            </div>
+            <SectionHeading index="04" eyebrow="What people say" title="Testimonials" className="mb-4" />
 
             <div className="w-full relative overflow-hidden mt-8 rounded-2xl">
               <InfiniteMovingCards items={testimonialsData} speed="slow" />
