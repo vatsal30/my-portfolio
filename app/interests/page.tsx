@@ -8,11 +8,13 @@ import { getSpotifyTopTracks } from "@/lib/spotify";
 import { getTmdbRecentlyWatched } from "@/lib/tmdb";
 import { getAniListCurrentlyWatching } from "@/lib/anilist";
 import MediaGrid, { MediaItem } from "@/components/MediaGrid";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-    title: "Interests & Tracker | My Portfolio",
-    description: "What I'm currently listening to, watching, and playing.",
-};
+export const metadata = pageMetadata({
+    path: "/interests",
+    title: "Interests & Tracker",
+    description: "What Vatsal Vora is currently listening to, watching and playing.",
+});
 
 
 // --- Local File Fetcher ---
@@ -89,7 +91,7 @@ My gaming backlog is maintained in a local 'games.md' file. At build/request tim
                 <header className="space-y-4">
                     <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Interests & Tracking</h1>
                     <p className="text-lg text-zinc-600 dark:text-zinc-400 text-pretty">
-                        A live look at what I'm listening to, watching, and playing right now.
+                        A live look at what I&apos;m listening to, watching, and playing right now.
                     </p>
                 </header>
 

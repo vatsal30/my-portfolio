@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GitCommitHorizontal, ArrowUpRight } from "lucide-react";
+import { GitCommitHorizontal } from "lucide-react";
 import Link from "next/link";
 
 interface Commit {
@@ -23,7 +23,7 @@ export function GitHubCommitsWidget({ username }: { username: string }) {
         if (!res.ok) throw new Error("Failed to fetch");
         const events = await res.json();
         
-        const pushEvents = events.filter((e: any) => e.type === "PushEvent");
+        const pushEvents = events.filter((e: { type?: string }) => e.type === "PushEvent");
         const recentCommits: Commit[] = [];
         
         for (const event of pushEvents) {
@@ -82,7 +82,7 @@ export function GitHubCommitsWidget({ username }: { username: string }) {
           </div>
         ) : commits.length > 0 ? (
           commits.map((commit, i) => (
-            <Link key={i} href={commit.url} target="_blank" className="group grid grid-cols-[auto_1fr_auto] gap-2 md:gap-3 text-xs md:text-sm items-center hover:bg-zinc-100 dark:hover:bg-zinc-800/30 rounded px-1 -mx-1 transition-colors">
+            <Link key={i} href={commit.url} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-[auto_1fr_auto] gap-2 md:gap-3 text-xs md:text-sm items-center hover:bg-zinc-100 dark:hover:bg-zinc-800/30 rounded px-1 -mx-1 transition-colors">
                 <span className="text-zinc-700 dark:text-zinc-300 font-semibold truncate max-w-[80px] md:max-w-[120px]">
                   {commit.repo.split('/')[1] || commit.repo}:
                 </span>
@@ -100,7 +100,7 @@ export function GitHubCommitsWidget({ username }: { username: string }) {
       </div>
       
       <div className="mt-5 pt-4 flex items-center justify-between">
-        <a href={`https://github.com/${username}`} target="_blank" className="text-xs md:text-sm font-semibold text-purple-500 hover:text-purple-400 dark:text-purple-400 dark:hover:text-purple-300 transition-colors font-sans">
+        <a href={`https://github.com/${username}`} target="_blank" rel="noopener noreferrer" className="text-xs md:text-sm font-semibold text-purple-500 hover:text-purple-400 dark:text-purple-400 dark:hover:text-purple-300 transition-colors font-sans">
             View on Github
         </a>
         

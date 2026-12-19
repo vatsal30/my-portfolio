@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, ChevronDown, ChevronUp, Play, Clock, Sparkles, X } from "lucide-react";
+import { Download, ChevronDown, ChevronUp, Play, Clock, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Focus3DCard } from "./ui/Focus3DCard";
 
@@ -132,7 +132,7 @@ export default function MediaGrid({ items, exportName, initialCount = 10, title,
                                     <motion.div layoutId={`image-${item.id}-${item.title}`} className="flex-shrink-0 w-10 h-10 lg:w-12 lg:h-12 relative overflow-hidden rounded-md drop-shadow-sm group-hover:scale-105 transition-transform">
                                         {item.imageUrl ? (
                                             // eslint-disable-next-line @next/next/no-img-element
-                                            <img src={item.imageUrl} alt={item.title} className="w-full h-full object-cover" />
+                                            <img src={item.imageUrl} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                         ) : (
                                             <div className="w-full h-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-xs text-zinc-600">No Img</div>
                                         )}

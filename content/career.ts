@@ -18,7 +18,7 @@ export const careerData: CareerItem[] = [
         date: "April 2025 - Present",
         location: "Pune, India",
         description: [
-            "Orchestrating the architectural migration of a legacy logistics system to React and Python FastAPI.",
+            "Orchestrating the migration of an Australian logistics company's legacy platform to React and Python FastAPI.",
             "Engineered a real-time geospatial tracking engine using WebSockets for 250+ concurrent drivers with sub-second latency.",
             "Designed and implemented core features including Job Creation workflows and comprehensive Driver Audit reports."
         ],
@@ -28,7 +28,7 @@ export const careerData: CareerItem[] = [
             { name: "FastAPI", slug: "fastapi" }
         ],
         link: "https://www.hcltech.com/",
-        logo: "https://media.licdn.com/dms/image/v2/C4D0BAQF-RIoeeMTMKQ/company-logo_200_200/company-logo_200_200/0/1664197008219/hcltech_logo?e=1773878400&v=beta&t=T63KwLQh3gX_9Bd-3SfJqIlohR748tLqDWKY0dPj9zc"
+        logo: "/logos/hcltech.webp"
     },
     {
         id: "crest-data",
@@ -52,7 +52,7 @@ export const careerData: CareerItem[] = [
             { name: "Splunk", slug: "splunk" }
         ],
         link: "https://www.crestdata.ai/",
-        logo: "https://media.licdn.com/dms/image/v2/D4D0BAQE_FtL4007RnQ/company-logo_200_200/B4DZvAYvXyIIAI-/0/1768459270280/crest_data_logo?e=1773878400&v=beta&t=snleilE2R78nsmV3Zt0VYdu_qzFPANKI4JO_g3ACN98"
+        logo: "/logos/crest-data.webp"
     },
     {
         id: "cspit",
@@ -70,6 +70,27 @@ export const careerData: CareerItem[] = [
             { name: "SQL", slug: "mysql" }
         ],
         link: "https://www.charusat.ac.in/",
-        logo: "https://logo.clearbit.com/charusat.ac.in"
+        logo: "/logos/charusat.webp"
     }
 ];
+
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+/** Start of the earliest job above ("May 2021 - April 2025" → May 2021). Education is not counted. */
+export function careerStart(items: CareerItem[] = careerData): { year: number; month: number } {
+    const starts = items
+        .filter((item) => item.id !== "cspit")
+        .map((item) => item.date.match(/^([A-Za-z]+)\s+(\d{4})/))
+        .filter((m): m is RegExpMatchArray => m !== null)
+        .map((m) => ({ year: Number(m[2]), month: MONTHS.indexOf(m[1].toLowerCase()) + 1 }))
+        .filter((d) => d.month > 0);
+    if (starts.length === 0) throw new Error("careerStart: no job dates found in careerData");
+    return starts.sort((a, b) => a.year - b.year || a.month - b.month)[0];
+}
+
+/** Whole years of full-time experience, counted from careerStart(). Used for every "N years" on the site. */
+export function yearsOfExperience(now: Date = new Date(), items: CareerItem[] = careerData): number {
+    const start = careerStart(items);
+    const months = (now.getFullYear() - start.year) * 12 + (now.getMonth() + 1 - start.month);
+    return Math.max(0, Math.floor(months / 12));
+}

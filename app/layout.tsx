@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { yearsOfExperience } from "@/content/career";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -23,36 +24,38 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_DESCRIPTION = `Vatsal Vora is a senior software engineer in Pune, India, with ${yearsOfExperience()} years building backend and distributed systems, real-time platforms and ML-assisted products. Portfolio, writing and tools.`;
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://vectorbuilds.dev"),
   title: {
-    default: "Vatsal Vora | Full-Stack Engineer & Product Architect",
+    default: "Vatsal Vora | Senior Software Engineer: Backend, Distributed Systems & Applied AI",
     template: "%s | Vatsal Vora",
   },
-  description: "Personal Portfolio and Digital Garden of Vatsal Vora. I build products that don't just look good, but actually work when it matters.",
-  keywords: ["Vatsal Vora", "Software Engineer", "Full-Stack Developer", "Product Architect", "Next.js", "React", "Portfolio", "Digital Garden"],
+  description: SITE_DESCRIPTION,
+  keywords: ["Vatsal Vora", "Senior Software Engineer", "Backend Engineer", "Distributed Systems", "Applied AI", "Python", "FastAPI", "Next.js", "Pune", "Portfolio"],
   authors: [{ name: "Vatsal Vora", url: "https://vectorbuilds.dev" }],
   creator: "Vatsal Vora",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://vectorbuilds.dev",
-    title: "Vatsal Vora | Full-Stack Engineer",
-    description: "Personal Portfolio and Digital Garden of Vatsal Vora. I build products that don't just look good, but actually work when it matters.",
+    title: "Vatsal Vora | Senior Software Engineer: Backend, Distributed Systems & Applied AI",
+    description: SITE_DESCRIPTION,
     siteName: "Vatsal Vora Portfolio",
-    images: [{
-      url: "/images/avatar.png",
-      width: 800,
-      height: 800,
-      alt: "Vatsal Vora Avatar",
-    }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vatsal Vora | Full-Stack Engineer",
-    description: "Personal Portfolio and Digital Garden of Vatsal Vora. I build products that don't just look good, but actually work when it matters.",
+    title: "Vatsal Vora | Senior Software Engineer: Backend, Distributed Systems & Applied AI",
+    description: SITE_DESCRIPTION,
     creator: "@vatsal30",
-    images: ["/images/avatar.png"],
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,

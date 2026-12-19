@@ -1,13 +1,31 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { Info } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+
+const USER_CLICKS_KEY = "abacus_user_clicks";
+const USER_CLICKS_EVENT = "abacus-user-clicks";
+
+function subscribeUserClicks(onChange: () => void) {
+    window.addEventListener("storage", onChange);
+    window.addEventListener(USER_CLICKS_EVENT, onChange);
+    return () => {
+        window.removeEventListener("storage", onChange);
+        window.removeEventListener(USER_CLICKS_EVENT, onChange);
+    };
+}
+
+function readUserClicks(): number {
+    const n = parseInt(localStorage.getItem(USER_CLICKS_KEY) ?? "0", 10);
+    return Number.isFinite(n) ? n : 0;
+}
 
 export function AbacusClickerWidget() {
     // In a real Vercel KV production environment, this would hit an API route to increment.
     const [count, setCount] = useState(0);
-    const [userClicks, setUserClicks] = useState(0);
+    // This visitor's clicks live in localStorage; read them without a setState-in-effect round trip.
+    const userClicks = useSyncExternalStore(subscribeUserClicks, readUserClicks, () => 0);
     const [showTooltip, setShowTooltip] = useState(false);
 
     // Initial Hydration
@@ -25,12 +43,6 @@ export function AbacusClickerWidget() {
             }
         }
 
-        // Load Local User Clicks
-        const savedClicks = localStorage.getItem('abacus_user_clicks');
-        if (savedClicks) {
-            setUserClicks(parseInt(savedClicks, 10));
-        }
-
         fetchGlobalCount();
     }, []);
 
@@ -40,10 +52,10 @@ export function AbacusClickerWidget() {
 
         // Optimistic UI updates
         setCount(newCount);
-        setUserClicks(newUserClicks);
 
-        // Persist User Clicks Locally
-        localStorage.setItem('abacus_user_clicks', newUserClicks.toString());
+        // Persist User Clicks Locally, then notify the store
+        localStorage.setItem(USER_CLICKS_KEY, newUserClicks.toString());
+        window.dispatchEvent(new Event(USER_CLICKS_EVENT));
 
         // Persist Global Count to API
         try {
@@ -116,7 +128,7 @@ export function AbacusClickerWidget() {
                                 exit={{ opacity: 0, y: -5 }}
                                 className="text-xs sm:text-sm font-mono text-zinc-400 dark:text-zinc-600"
                             >
-                                you've clicked {userClicks} time{userClicks !== 1 ? 's' : ''}
+                                you&apos;ve clicked {userClicks} time{userClicks !== 1 ? 's' : ''}
                             </motion.p>
                         )}
                     </AnimatePresence>

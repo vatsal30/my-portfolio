@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   motion,
   AnimatePresence,
@@ -25,10 +25,12 @@ export const FloatingNav = ({
   const [visible, setVisible] = useState(true);
   const pathname = usePathname();
 
-  // Reset to visible on route change
-  useEffect(() => {
+  // Reset to visible on route change (adjusting state during render, as React recommends, instead of in an effect)
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setVisible(true);
-  }, [pathname]);
+  }
 
   useMotionValueEvent(scrollY, "change", (current) => {
     const previous = scrollY.getPrevious() ?? 0;

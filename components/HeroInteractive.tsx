@@ -1,21 +1,30 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
+
+/** Small seeded PRNG so the star field is identical on the server and the client (no hydration mismatch). */
+function seeded(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const rand = seeded(30);
+const STARS = Array.from({ length: 40 }, () => ({
+  x: rand() * 100,
+  y: rand() * 100,
+  size: rand() * 2 + 1,
+  duration: rand() * 3 + 2,
+  delay: rand() * 2,
+}));
 
 export function HeroInteractive() {
   const [auraActive, setAuraActive] = useState(false);
-  const [stars, setStars] = useState<{x: number, y: number, size: number, duration: number, delay: number}[]>([]);
-
-  useEffect(() => {
-    setStars(Array.from({ length: 40 }).map(() => ({
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 2 + 1,
-      duration: Math.random() * 3 + 2,
-      delay: Math.random() * 2
-    })));
-  }, []);
+  const stars = STARS;
 
   return (
     <>

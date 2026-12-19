@@ -1,22 +1,25 @@
 import Image from "next/image";
 import { Github, Linkedin, Mail } from "lucide-react";
 import LLMWrapper from "@/components/LLMWrapper";
+import { pageMetadata } from "@/lib/seo";
+import { yearsOfExperience } from "@/content/career";
 
-export const metadata = {
-    title: "About | Vatsal Vora",
-    description: "About Vatsal Vora - Senior Software Engineer",
-};
+export const metadata = pageMetadata({
+    path: "/about",
+    title: "About",
+    description: "About Vatsal Vora, a software engineer in Pune, India, working on backend and distributed systems, real-time platforms and applied AI.",
+});
 
 export default function AboutPage() {
     return (
-        <LLMWrapper llmContent={"# About Me\n\nFull-Stack Engineer | Product Architect with 5 years of experience. I build products that work under pressure. My background is rooted in engineering and distributed systems. Superpower: Debugging."}>
+        <LLMWrapper llmContent={`# About Me\n\nSenior Software Engineer (backend, distributed systems and applied AI) with ${yearsOfExperience()} years of experience. I build products that work under pressure. My background is rooted in engineering and distributed systems. Superpower: Debugging.`}>
             <div className="container mx-auto px-4 max-w-5xl pt-32 pb-16 space-y-12 min-h-[80vh]">                
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-zinc-200 dark:border-zinc-800 pb-10">
                     <h1 className="text-4xl md:text-5xl font-black text-zinc-900 dark:text-zinc-100 tracking-tighter">
                         About Me
                     </h1>
-                    <div className="px-4 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 text-xs font-mono text-zinc-600">
-                        Full-Stack Engineer | Product Architect
+                    <div className="px-4 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+                        Senior Software Engineer | Backend, Distributed Systems &amp; Applied AI
                     </div>
                 </div>
 
@@ -47,7 +50,7 @@ export default function AboutPage() {
                     <div className="space-y-10 text-zinc-600 dark:text-zinc-400 leading-relaxed font-mono text-sm md:text-base">
                         <div className="space-y-4">
                             <p>
-                                I&apos;m a full-stack developer with <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">5 years of experience</strong> building products that don&apos;t just look good, but actually work under pressure. I&apos;ve learned the hard way that a &quot;scalable solution&quot; is only as good as the user experience it supports. I&apos;m a polymath at heart and a relentless debugger. I enjoy the &quot;detective work&quot; of untangling complex system failures and turning them into stable, performant code. I bridge the gap between deep technical architecture and actual impact.
+                                I&apos;m a full-stack developer with <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">{yearsOfExperience()} years of experience</strong> building products that don&apos;t just look good, but actually work under pressure. I&apos;ve learned the hard way that a &quot;scalable solution&quot; is only as good as the user experience it supports. I&apos;m a polymath at heart and a relentless debugger. I enjoy the &quot;detective work&quot; of untangling complex system failures and turning them into stable, performant code. I bridge the gap between deep technical architecture and actual impact.
                             </p>
                         </div>
 

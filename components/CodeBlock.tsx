@@ -93,7 +93,7 @@ export function CodeFigure({ children, ...props }: React.DetailedHTMLProps<React
     React.Children.forEach(children, (child) => {
         if (React.isValidElement(child)) {
             // Check for figcaption (the title element from rehype-pretty-code)
-            const childProps = child.props as any;
+            const childProps = child.props as { children?: string; "data-rehype-pretty-code-title"?: unknown } | undefined;
             if (
                 child.type === "figcaption" ||
                 childProps?.["data-rehype-pretty-code-title"] !== undefined

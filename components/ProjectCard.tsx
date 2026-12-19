@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Tag } from "lucide-react";
 import { Project } from "@/content/projects";
 import { TechBadge } from "@/components/TechBadge";
+import { FinancePreview } from "@/components/FinancePreview";
 
 function getImageSlug(link: string): string {
     const repo = link.replace("https://github.com/", "").split("/")[1] ?? "";
@@ -19,19 +20,24 @@ export function ProjectCard({ project }: { project: Project }) {
             {/* Static generated preview image */}
             <div className="bg-slate-300/60 dark:bg-zinc-700/40 p-4">
                 <div className="relative w-full aspect-[1200/630] rounded-xl overflow-hidden border border-zinc-700/30 shadow-inner bg-[#1c1c22]">
-                    <Image
-                        src={imageSrc}
-                        alt={`${project.title} preview`}
-                        fill
-                        className="object-cover object-top"
-                    />
+                    {project.preview === "finance" ? (
+                        <FinancePreview />
+                    ) : (
+                        <Image
+                            src={imageSrc}
+                            alt={`${project.title} preview`}
+                            fill
+                            sizes="(min-width: 768px) 480px, 100vw"
+                            className="object-cover object-top"
+                        />
+                    )}
                 </div>
             </div>
 
             {/* Metadata */}
             <div className="p-6 flex-1 flex flex-col">
                 <div className="flex items-start justify-between mb-3">
-                    <h3 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{project.title}</h3>
+                    <h3 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">{project.title}</h3>
                     <span className="text-sm font-mono text-zinc-600 dark:text-zinc-400 shrink-0 ml-3">{project.date}</span>
                 </div>
 

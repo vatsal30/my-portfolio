@@ -11,6 +11,7 @@ interface MarkdownRendererProps {
 
 export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
     const components: Components = {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars -- pull `node` out so it is not spread onto the DOM
         pre: ({ node: _node, children, ...props }) => (
             <CodeBlockWithCopy {...props}>{children}</CodeBlockWithCopy>
         ),

@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Testimonial } from "@/content/testimonials";
 import Link from "next/link";
 import { Linkedin } from "lucide-react";
@@ -19,57 +19,18 @@ export const InfiniteMovingCards = ({
     pauseOnHover?: boolean;
     className?: string;
 }) => {
-    const containerRef = React.useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        addAnimation();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
-
-    const [start, setStart] = useState(false);
-
-    function addAnimation() {
-        if (containerRef.current) {
-            getDirection();
-            getSpeed();
-            setStart(true);
-        }
-    }
-
-    const getDirection = () => {
-        if (containerRef.current) {
-            if (direction === "left") {
-                containerRef.current.style.setProperty(
-                    "--animation-direction",
-                    "forwards"
-                );
-            } else {
-                containerRef.current.style.setProperty(
-                    "--animation-direction",
-                    "reverse"
-                );
-            }
-        }
-    };
-
-    const getSpeed = () => {
-        if (containerRef.current) {
-            if (speed === "fast") {
-                containerRef.current.style.setProperty("--animation-duration", "20s");
-            } else if (speed === "normal") {
-                containerRef.current.style.setProperty("--animation-duration", "40s");
-            } else {
-                containerRef.current.style.setProperty("--animation-duration", "80s");
-            }
-        }
-    };
+    // Direction and speed are plain CSS variables, so they can be set on first render (no effect, no DOM writes).
+    const scrollerStyle = {
+        "--animation-direction": direction === "left" ? "forwards" : "reverse",
+        "--animation-duration": speed === "fast" ? "20s" : speed === "normal" ? "40s" : "80s",
+    } as React.CSSProperties;
 
     // Duplicate array natively in React rather than using JS cloneNode so onClick states survive
     const duplicatedItems = [...items, ...items];
 
     return (
         <div
-            ref={containerRef}
+            style={scrollerStyle}
             className={cn(
                 "scroller relative z-20 max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]",
                 className
@@ -78,7 +39,7 @@ export const InfiniteMovingCards = ({
             <ul
                 className={cn(
                     "flex min-w-full shrink-0 gap-8 py-4 w-max flex-nowrap items-start",
-                    start && "animate-infinite-scroll-cards",
+                    "animate-infinite-scroll-cards",
                     pauseOnHover && "hover:[animation-play-state:paused]"
                 )}
             >
@@ -123,7 +84,7 @@ const TestimonialCard = ({ item }: { item: Testimonial }) => {
                     </span>
                     <Link
                         href={item.linkedinUrl}
-                        target="_blank"
+                        target="_blank" rel="noopener noreferrer"
                         className="p-2 rounded-full bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 hover:bg-purple-100 dark:hover:bg-purple-900/40 transition-colors"
                         title={`Visit ${item.name}'s LinkedIn profile`}
                     >

@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { calculatorHref, calculators, FINANCE_BASE_PATH } from "@/lib/finance/catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://vectorbuilds.dev";
@@ -12,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/articles",
     "/interests",
     "/toolkit",
+    FINANCE_BASE_PATH,
+    ...calculators.map((c) => calculatorHref(c.slug)),
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString().split("T")[0],

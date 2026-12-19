@@ -30,7 +30,7 @@ export async function GET() {
             songUrl,
             title,
         });
-    } catch (e) {
+    } catch {
         return NextResponse.json({ isPlaying: false });
     }
 }

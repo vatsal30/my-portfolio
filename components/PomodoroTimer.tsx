@@ -24,7 +24,9 @@ export function PomodoroTimer() {
         setTimeLeft(MODE_DURATIONS[newMode]);
     };
 
-    const toggleTimer = () => setIsActive(!isActive);
+    // The timer is running only while there is time left; reaching 00:00 stops it without an extra state update.
+    const running = isActive && timeLeft > 0;
+    const toggleTimer = () => setIsActive(!running);
     const resetTimer = () => {
         setIsActive(false);
         setTimeLeft(MODE_DURATIONS[mode]);
@@ -47,9 +49,6 @@ export function PomodoroTimer() {
             interval = setInterval(() => {
                 setTimeLeft((time) => time - 1);
             }, 1000);
-        } else if (timeLeft === 0) {
-            setIsActive(false);
-            // In a real app, play a notification sound here
         }
         return () => clearInterval(interval);
     }, [isActive, timeLeft]);
@@ -131,10 +130,10 @@ export function PomodoroTimer() {
                         "w-20 h-20 flex items-center justify-center rounded-2xl text-white shadow-xl transition-colors duration-500",
                         mode === "pomodoro" ? "bg-red-500 hover:bg-red-600" : "bg-purple-500 hover:bg-purple-600"
                     )}
-                    aria-label={isActive ? "Pause" : "Start"}
+                    aria-label={running ? "Pause" : "Start"}
                 >
                     <AnimatePresence mode="wait">
-                        {isActive ? (
+                        {running ? (
                             <motion.div
                                 key="pause"
                                 initial={{ scale: 0.5, opacity: 0, rotate: -90 }}

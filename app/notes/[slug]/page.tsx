@@ -8,6 +8,8 @@ import LLMWrapper from "@/components/LLMWrapper";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import { MarkdownErrorBoundary } from "@/components/MarkdownErrorBoundary";
 import "@/styles/markdown.css";
+import { pageMetadata } from "@/lib/seo";
+import { resolveWikiLinks, splitTitle } from "@/lib/noteBody";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -24,10 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const notes = await getNotesList();
   const note = notes.find((n) => n.slug === slug);
   const title = note?.title ?? slug.replace(/-/g, " ");
-  return {
-    title: `${title} | My Portfolio`,
-    description: note?.excerpt,
-  };
+  return pageMetadata({ path: `/notes/${slug}`, title, description: note?.excerpt || `A note by Vatsal Vora: ${title}.` });
 }
 
 export default async function NotePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -39,17 +38,12 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
   }
 
   const { data, content } = matter(rawContent);
-
-  // Use frontmatter title, fall back to first # heading in content, then slug
-  const firstHeading = content.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? null;
-  const noteTitle = data.title || firstHeading || slug.replace(/-/g, " ");
-  // Strip the heading from the body if we're using it as the page title to avoid duplication
-  const contentBody = !data.title && firstHeading
-    ? content.replace(/^#\s+.+\n?/m, "")
-    : content;
+  const { title: noteTitle, body } = splitTitle(content, data.title, slug);
+  // Obsidian [[wikilinks]] → links to published notes, plain text for anything private.
+  const contentBody = resolveWikiLinks(body, await getNotesList());
 
   return (
-    <LLMWrapper llmContent={content}>
+    <LLMWrapper llmContent={`# ${noteTitle}\n\n${contentBody}`}>
       <article className="container mx-auto px-4 max-w-3xl pt-24 pb-32">
         <Link
           href="/notes"

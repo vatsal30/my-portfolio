@@ -6,6 +6,15 @@ import { cn } from "@/lib/utils";
 
 type NoiseType = "white" | "pink" | "brown";
 
+// Fixed "equalizer" bars; values were random per render before, which made them jitter on every state change.
+const EQ_BARS = [
+    { height: 45, duration: 0.9, delay: 0.1 },
+    { height: 80, duration: 1.2, delay: 0.5 },
+    { height: 60, duration: 0.7, delay: 0.3 },
+    { height: 95, duration: 1.4, delay: 0.8 },
+    { height: 35, duration: 1.0, delay: 0.2 },
+];
+
 export function AmbientNoiseGenerator() {
     const [isPlaying, setIsPlaying] = useState(false);
     const [noiseType, setNoiseType] = useState<NoiseType>("brown");
@@ -18,7 +27,7 @@ export function AmbientNoiseGenerator() {
 
     // Initialize Web Audio API
     useEffect(() => {
-        const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
+        const AudioContext = window.AudioContext || (window as Window & { webkitAudioContext?: typeof window.AudioContext }).webkitAudioContext!;
         audioCtxRef.current = new AudioContext();
         gainNodeRef.current = audioCtxRef.current.createGain();
         gainNodeRef.current.connect(audioCtxRef.current.destination);
@@ -202,14 +211,14 @@ export function AmbientNoiseGenerator() {
             </div>
             {isPlaying && (
                 <div className="mt-6 flex items-center justify-center gap-1 h-4">
-                    {[...Array(5)].map((_, i) => (
+                    {EQ_BARS.map((bar, i) => (
                         <div
                             key={i}
                             className="w-1 bg-purple-500 rounded-full animate-pulse"
-                            style={{ 
-                                height: `${Math.random() * 100}%`,
-                                animationDuration: `${0.5 + Math.random()}s`,
-                                animationDelay: `${Math.random()}s`
+                            style={{
+                                height: `${bar.height}%`,
+                                animationDuration: `${bar.duration}s`,
+                                animationDelay: `${bar.delay}s`
                             }}
                         />
                     ))}
