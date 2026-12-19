@@ -55,7 +55,7 @@ export function HeroInteractive() {
       )}
 
       <div
-        className="relative mb-8 cursor-pointer select-none"
+        className="relative cursor-pointer select-none"
         onClick={() => setAuraActive(!auraActive)}
         style={{ width: '160px', height: '160px' }}
       >
