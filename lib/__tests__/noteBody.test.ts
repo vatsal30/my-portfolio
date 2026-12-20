@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveWikiLinks, splitTitle } from "../noteBody";
+import { headingId, readingMinutes, resolveEmbeds, resolveWikiLinks, splitTitle, tableOfContents } from "../noteBody";
 
 describe("splitTitle", () => {
   it("drops a leading heading that repeats the frontmatter title", () => {
@@ -36,10 +36,42 @@ describe("resolveWikiLinks", () => {
     expect(resolveWikiLinks("[[Job Switch/Plan|my plan]]", notes)).toBe("my plan");
   });
 
+  it("handles folder paths, same-note headings and table-cell pipes", () => {
+    expect(resolveWikiLinks("[[Learning/SQL/JOINs|joins]]", notes)).toBe("[joins](/notes/learning-joins)");
+    expect(resolveWikiLinks("[[#Phase 6|Phase six]] and [[#Setup]]", notes)).toBe("Phase six and Setup");
+    expect(resolveWikiLinks("| [[JOINs\\|joins]] |", notes)).toBe("| [joins](/notes/learning-joins) |");
+  });
+
   it("leaves embeds and code alone", () => {
     expect(resolveWikiLinks("![[diagram.png]]", notes)).toBe("![[diagram.png]]");
     expect(resolveWikiLinks("use `[[JOINs]]` literally", notes)).toBe("use `[[JOINs]]` literally");
     const fenced = "```md\n[[JOINs]]\n```\nafter [[JOINs]]";
     expect(resolveWikiLinks(fenced, notes)).toBe("```md\n[[JOINs]]\n```\nafter [JOINs](/notes/learning-joins)");
+  });
+});
+
+describe("resolveEmbeds", () => {
+  const notes = [{ slug: "learning-joins", title: "SQL Joins", path: "Learning/SQL/JOINs.md" }];
+  it("turns images and drawings into a short marker and note embeds into a link", () => {
+    expect(resolveEmbeds("![[Pasted image 1.png]]", notes)).toBe("*(Diagram from the original note, not shown here.)*");
+    expect(resolveEmbeds("![[diagrams/URL Shortener.excalidraw|800]]", notes)).toBe("*(Diagram from the original note, not shown here.)*");
+    expect(resolveEmbeds("![[JOINs]]", notes)).toBe("See: [SQL Joins](/notes/learning-joins)");
+    expect(resolveEmbeds("![[Private plan]]", notes)).toBe("");
+    expect(resolveEmbeds("`![[x.png]]`", notes)).toBe("`![[x.png]]`");
+  });
+});
+
+describe("tableOfContents", () => {
+  it("lists h2 and h3 outside code with unique ids", () => {
+    const body = "## Why it's asked?\n### `Is` vs `As`\n```md\n## not a heading\n```\n## Why it's asked?";
+    expect(tableOfContents(body)).toEqual([
+      { id: "why-its-asked", text: "Why it's asked?", depth: 2 },
+      { id: "is-vs-as", text: "Is vs As", depth: 3 },
+      { id: "why-its-asked-2", text: "Why it's asked?", depth: 2 },
+    ]);
+    expect(headingId("1. Problem & Why")).toBe("1-problem-why");
+  });
+  it("estimates reading time", () => {
+    expect(readingMinutes("word ".repeat(440))).toBe(2);
   });
 });

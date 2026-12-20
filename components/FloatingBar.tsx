@@ -66,13 +66,20 @@ export default function FloatingBar() {
                 />
             </div>
 
-            {/* Mobile dock (hamburger, visible only below md) */}
-            <div className="flex md:hidden items-center pl-1">
-                <FloatingDock
-                    items={links}
-                    desktopClassName="hidden"
-                    mobileClassName="mb-1"
-                />
+            {/* Phones: the three links a visitor needs, inline, no hamburger */}
+            <div className="flex md:hidden items-center gap-1 px-1.5">
+                {links.filter((l) => ["GitHub", "LinkedIn", "Email"].includes(l.title)).map((l) => (
+                    <a
+                        key={l.title}
+                        href={l.href}
+                        target={l.href.startsWith("mailto:") ? undefined : "_blank"}
+                        rel="noopener noreferrer"
+                        aria-label={l.title}
+                        className="group flex h-9 w-9 items-center justify-center rounded-xl p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    >
+                        {l.icon}
+                    </a>
+                ))}
             </div>
         </motion.div>
     );

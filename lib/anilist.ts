@@ -17,10 +17,15 @@ export async function getAniListCurrentlyWatching(username: string): Promise<Med
                 large
               }
               siteUrl
+              episodes
+              genres
             }
             score
             progress
             status
+            updatedAt
+            startedAt { year month day }
+            completedAt { year month day }
           }
         }
       }
@@ -56,11 +61,19 @@ export async function getAniListCurrentlyWatching(username: string): Promise<Med
         title: { romaji: string; english: string | null };
         coverImage: { large: string };
         siteUrl: string;
+        episodes: number | null;
+        genres?: string[];
       };
       score: number;
       progress: number;
       status: string;
+      updatedAt?: number;
+      startedAt?: FuzzyDate;
+      completedAt?: FuzzyDate;
     }
+    interface FuzzyDate { year: number | null; month: number | null; day: number | null }
+    const iso = (d?: FuzzyDate) =>
+      d?.year ? `${d.year}-${String(d.month ?? 1).padStart(2, "0")}-${String(d.day ?? 1).padStart(2, "0")}` : undefined;
 
     // Flatten all lists (Watching, Completed, Planning) into a single array
     let allEntries: AniListEntry[] = [];
@@ -79,7 +92,13 @@ export async function getAniListCurrentlyWatching(username: string): Promise<Med
           (entry.status ? entry.status.charAt(0) + entry.status.slice(1).toLowerCase() : `Ep ${entry.progress}`),
       url: entry.media.siteUrl,
       imageUrl: entry.media.coverImage?.large,
-      rating: entry.score || undefined
+      rating: entry.score || undefined,
+      status: entry.status,
+      progress: { current: entry.progress ?? 0, total: entry.media.episodes ?? undefined },
+      genres: entry.media.genres ?? [],
+      startedAt: iso(entry.startedAt),
+      completedAt: iso(entry.completedAt),
+      updatedAt: entry.updatedAt ? new Date(entry.updatedAt * 1000).toISOString().slice(0, 10) : undefined,
     })).sort((a, b) => {
       // Sort by rating descending
       return (Number(b.rating) || 0) - (Number(a.rating) || 0);

@@ -6,18 +6,17 @@ import { FaXTwitter, FaInstagram } from "react-icons/fa6";
 
 import LLMWrapper from "@/components/LLMWrapper";
 import { HeroInteractive } from "@/components/HeroInteractive";
-import { FadeIn, HeroFadeIn } from "@/components/ui/FadeIn";
 import { LiveTimeIST } from "@/components/LiveTimeIST";
+import { SectionHeader } from "@/components/ui/Liner";
+import { FadeIn, HeroFadeIn } from "@/components/ui/FadeIn";
 import { SITE_URL } from "@/lib/seo";
 
 const CareerTabs = dynamic(() => import('@/components/CareerTabs').then(mod => mod.CareerTabs));
 const InfiniteMovingCards = dynamic(() => import('@/components/ui/InfiniteMovingCards').then(mod => mod.InfiniteMovingCards));
 const TechStack = dynamic(() => import('@/components/TechStack').then(mod => mod.TechStack));
 const FeaturedProjects = dynamic(() => import('@/components/FeaturedProjects'));
-const LocationWidget = dynamic(() => import('@/components/LocationWidget').then(mod => mod.LocationWidget));
-const GitHubCommitsWidget = dynamic(() => import('@/components/GitHubCommitsWidget').then(mod => mod.GitHubCommitsWidget));
-const AbacusClickerWidget = dynamic(() => import('@/components/AbacusClickerWidget').then(mod => mod.AbacusClickerWidget));
 const LofiWidget = dynamic(() => import('@/components/LofiWidget').then(mod => mod.LofiWidget));
+const GitHubCommitsWidget = dynamic(() => import('@/components/GitHubCommitsWidget').then(mod => mod.GitHubCommitsWidget));
 
 import { testimonialsData } from "@/content/testimonials";
 import { highlights } from "@/content/highlights";
@@ -69,7 +68,7 @@ export default function Home() {
         // JSON.stringify output with "<" escaped so it can't close the script tag.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
       />
-      <div className="container mx-auto px-4 max-w-5xl pt-24 pb-16 space-y-32 relative z-10">
+      <div className="container mx-auto px-4 max-w-5xl pt-24 pb-24 space-y-24 md:space-y-28 relative z-10">
         {/* 1. Hero Section V2 (Minimalist) */}
         <section className="min-h-[70vh] flex flex-col justify-center items-center relative w-full overflow-visible py-20 pb-10">
           <HeroFadeIn className="relative z-10 w-full flex flex-col items-center text-center mt-12 md:mt-0">
@@ -149,118 +148,105 @@ export default function Home() {
           </HeroFadeIn>
         </section>
 
-        {/* 2. Impact highlights (facts from content/career.ts) */}
-        <section aria-labelledby="highlights-heading" className="-mt-16">
+        {/* Impact: facts from content/career.ts */}
+        <section aria-labelledby="impact-heading">
           <FadeIn>
-            <h2 id="highlights-heading" className="sr-only">Highlights</h2>
-            <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-              {highlights.map((h) => (
-                <li
-                  key={h.label}
-                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-4 md:p-5"
-                >
-                  <p className="text-2xl md:text-3xl font-black tracking-tight text-zinc-900 dark:text-white tabular-nums">{h.value}</p>
-                  <p className="mt-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">{h.label}</p>
-                  <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{h.context}</p>
+            <SectionHeader index="01" label="Impact" />
+            <h2 id="impact-heading" className="sr-only">Impact</h2>
+            <ul className="grid grid-cols-2 md:grid-cols-4 gap-y-8">
+              {highlights.map((h, i) => (
+                <li key={h.label} className={i % 4 === 0 ? "pr-4" : "pr-4 md:border-l md:border-zinc-200 md:dark:border-zinc-800 md:pl-6"}>
+                  <p className="text-3xl md:text-4xl font-semibold tracking-tight tabular-nums text-zinc-900 dark:text-zinc-50">{h.value}</p>
+                  <p className="mt-2 text-sm font-medium text-zinc-800 dark:text-zinc-200">{h.label}</p>
+                  <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{h.context}</p>
                 </li>
               ))}
             </ul>
           </FadeIn>
         </section>
 
-        {/* 3. Career */}
-        <section>
+        <section aria-labelledby="experience-heading">
           <FadeIn>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-              <div>
-                <span className="text-zinc-600 dark:text-zinc-400 font-mono tracking-widest uppercase text-sm">So Far</span>
-                <h2 className="text-4xl md:text-5xl font-bold mt-1 flex items-center gap-4">
-                  Career
-                </h2>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-sm text-zinc-600 dark:text-zinc-400 font-medium hidden md:block">Need a copy?</span>
-                <a
-                  href="/resume.pdf"
-                  download="Vatsal_Vora_Resume.pdf"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors shadow-sm"
-                >
-                  <Download size={16} aria-hidden="true" /> Resume
+            <SectionHeader
+              index="02"
+              label="Experience"
+              id="experience-heading"
+              title="What I've shipped, role by role"
+              action={
+                <a href="/resume.pdf" download="Vatsal_Vora_Resume.pdf" className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-purple-700 dark:hover:text-purple-300">
+                  <Download size={13} aria-hidden="true" /> Resume
                 </a>
-              </div>
-            </div>
-
+              }
+            />
             <CareerTabs />
           </FadeIn>
         </section>
 
-        {/* 4. Projects preview */}
-        <section>
+        <section aria-labelledby="work-heading">
           <FadeIn>
-            <div className="flex items-end justify-between mb-8">
-              <h2 className="text-3xl font-bold">Featured Projects</h2>
-              <Link
-                href="/projects"
-                className="hidden md:flex items-center gap-2 text-purple-600 dark:text-purple-400 font-medium hover:gap-3 transition-all"
-              >
-                View all projects <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-
+            <SectionHeader
+              index="03"
+              label="Selected work"
+              id="work-heading"
+              title="Things I've built"
+              action={
+                <Link href="/projects" className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-purple-700 dark:hover:text-purple-300">
+                  All projects <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              }
+            />
             <FeaturedProjects />
-
-            <Link
-              href="/projects"
-              className="md:hidden flex items-center justify-center gap-2 w-full py-4 rounded-xl border border-zinc-200 dark:border-zinc-800 text-purple-600 dark:text-purple-400 font-medium"
-            >
-              View all projects <ArrowRight size={16} aria-hidden="true" />
-            </Link>
           </FadeIn>
         </section>
 
-        {/* 5. Core stack */}
-        <section>
+        <section aria-labelledby="testimonials-heading">
           <FadeIn>
-            <div className="mb-10 lg:mb-14">
-              <h2 className="text-3xl lg:text-5xl font-bold tracking-tight mb-4">Core Stack</h2>
-              <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-                I&apos;m a generalist at heart who can build with anything, but here&apos;s the core stack I&apos;ve spent the most time with:
-              </p>
-            </div>
-            <TechStack />
-          </FadeIn>
-        </section>
-
-        {/* 6. Testimonials */}
-        <section>
-          <FadeIn>
-            <div className="flex flex-col mb-4">
-              <span className="text-zinc-600 dark:text-zinc-400 font-mono tracking-widest uppercase text-sm">What people say about me</span>
-              <h2 className="text-4xl md:text-5xl font-bold mt-1">
-                Testimonials
-              </h2>
-            </div>
-
-            <div className="w-full relative overflow-hidden mt-8 rounded-2xl">
+            <SectionHeader index="04" label="References" id="testimonials-heading" title="What people I've worked with say" />
+            <div className="w-full relative overflow-hidden rounded-2xl">
               <InfiniteMovingCards items={testimonialsData} speed="slow" />
             </div>
           </FadeIn>
         </section>
 
-        {/* 7. Widgets row */}
-        <section>
+        <section aria-labelledby="stack-heading">
           <FadeIn>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 h-auto md:h-[220px]">
-                <div className="h-full w-full relative md:col-span-1">
-                    <LocationWidget />
-                </div>
-                <div className="h-full w-full md:col-span-2">
-                    <GitHubCommitsWidget username="vatsal30" />
-                </div>
-                <div className="h-full w-full md:col-span-1">
-                    <AbacusClickerWidget />
-                </div>
+            <SectionHeader index="05" label="Stack" id="stack-heading" title="Tools I reach for most" />
+            <TechStack />
+          </FadeIn>
+        </section>
+
+        <section aria-labelledby="activity-heading">
+          <FadeIn>
+            <SectionHeader index="06" label="Activity" id="activity-heading" title="Recent commits on GitHub" />
+            <div className="h-[220px]">
+              <GitHubCommitsWidget username="vatsal30" />
             </div>
+          </FadeIn>
+        </section>
+
+        {/* Closing call to action: the page used to end on a commit feed */}
+        <section aria-labelledby="contact-heading" className="relative overflow-hidden rounded-[2rem] border border-zinc-200 dark:border-zinc-800 px-6 py-14 md:px-14 md:py-20">
+          <div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-purple-500/20 blur-3xl" />
+          <FadeIn>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-purple-700 dark:text-purple-300">07 · Next</p>
+            <h2 id="contact-heading" className="mt-4 max-w-2xl text-3xl md:text-5xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+              Building something with backend, data or AI? Let&apos;s talk.
+            </h2>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="https://www.linkedin.com/in/vatsal30/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] dark:bg-zinc-100 dark:text-zinc-950">
+                <Linkedin size={16} aria-hidden="true" /> Message on LinkedIn
+              </a>
+              <a href="mailto:vatsalds30@gmail.com" className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-semibold text-zinc-800 hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-200">
+                <Mail size={16} aria-hidden="true" /> Email
+              </a>
+              <a href="/resume.pdf" download="Vatsal_Vora_Resume.pdf" className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-semibold text-zinc-800 hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-200">
+                <Download size={16} aria-hidden="true" /> Resume
+              </a>
+            </div>
+            <p className="mt-10 text-sm text-zinc-600 dark:text-zinc-400">
+              Off the clock: a <Link href="/notes" className="underline decoration-purple-400 underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100">map of my study notes</Link> and{" "}
+              <Link href="/interests" className="underline decoration-purple-400 underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100">what I&apos;m playing and watching</Link>.
+            </p>
           </FadeIn>
         </section>
 

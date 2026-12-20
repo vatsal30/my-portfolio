@@ -1,15 +1,14 @@
-import { BookOpen } from "lucide-react";
-
 import { getNotesList, type NoteMeta } from "@/lib/github";
 import LLMWrapper from "@/components/LLMWrapper";
-import NotesList from "@/components/NotesList";
+import { NotesExplorer } from "@/components/notes/NotesExplorer";
 import { pageMetadata } from "@/lib/seo";
+import { PageHeader } from "@/components/ui/Liner";
 
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
     path: "/notes",
-    title: "Digital Garden",
+    title: "Notes",
     description: "Vatsal Vora's digital garden: short notes and thoughts on engineering and learning.",
 });
 
@@ -38,21 +37,13 @@ ${notes.map(note => `- [${note.title}](/notes/${note.slug}) (Published: ${note.d
 
     return (
         <LLMWrapper llmContent={llmMarkdown}>
-            <div className="container mx-auto px-4 max-w-3xl pt-24 pb-16 space-y-12">
-                <header className="space-y-4">
-                    <div className="flex items-center gap-3 mb-6">
-                        <div className="p-3 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400">
-                            <BookOpen size={28} />
-                        </div>
-                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Digital Garden</h1>
-                    </div>
-                    <p className="text-lg text-zinc-600 dark:text-zinc-400 text-pretty">
-                        Technical notes from my Obsidian vault: what I&apos;m learning and my interview prep material, synced from GitHub every hour.
-                    </p>
-                </header>
-
-                {/* Interactive Client Notes List */}
-                <NotesList notes={notes} />
+            <div className="container mx-auto px-4 max-w-5xl pt-28 pb-24 space-y-10">
+                <PageHeader
+                    eyebrow="Digital garden"
+                    title="A map of what I'm learning"
+                    intro="Technical notes from my Obsidian vault on backend, system design, Go, Python, SQL, AWS and AI, synced from GitHub every hour."
+                />
+                <NotesExplorer notes={notes} />
             </div>
         </LLMWrapper>
     );

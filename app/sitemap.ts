@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/projects",
     "/notes",
-    "/articles",
     "/interests",
     "/toolkit",
     FINANCE_BASE_PATH,

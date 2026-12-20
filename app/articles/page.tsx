@@ -7,11 +7,15 @@ import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 3600;
 
-export const metadata = pageMetadata({
+// Hidden from the navigation for now; kept reachable but out of search results.
+export const metadata = {
+    ...pageMetadata({
     path: "/articles",
     title: "Articles",
     description: "Long-form articles and engineering deep dives by Vatsal Vora.",
-});
+}),
+    robots: { index: false, follow: true },
+};
 
 export default async function ArticlesPage() {
     let articles: NoteMeta[] = [];

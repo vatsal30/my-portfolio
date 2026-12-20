@@ -9,7 +9,6 @@ Vatsal Vora is a senior software engineer in Pune, India, working on backend and
 - `/`: Home page with bio, impact highlights, career, featured projects, core stack and testimonials.
 - `/about`: Longer bio.
 - `/projects`: Featured projects (from the site's own project list) and 1-year GitHub contribution activity.
-- `/articles`: Long-form articles.
 - `/notes`: Digital Garden. Technical notes (learning and interview prep) synced hourly from my Obsidian vault.
 - `/interests`: Spotify top tracks, recently watched movies/TV and anime, and games.
 - `/toolkit`: Small useful tools: a Pomodoro timer and ambient noise.

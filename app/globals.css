@@ -68,3 +68,17 @@ body {
   0%, 100% { opacity: 0.1; transform: scale(0.8); }
   50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8); }
 }
+::selection {
+  background: rgb(168 85 247 / 0.25);
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-infinite-scroll,
+  .animate-infinite-scroll-cards {
+    animation: none !important;
+  }
+}
