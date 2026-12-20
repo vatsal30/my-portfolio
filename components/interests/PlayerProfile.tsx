@@ -11,7 +11,7 @@ const ACH_ICONS: Record<string, typeof Trophy> = { ticket: Ticket, trophy: Troph
 /** Small corner brackets that give panels a game HUD feel without heavy decoration. */
 function Panel({ title, meta, className, children }: { title: string; meta?: string; className?: string; children: React.ReactNode }) {
   return (
-    <section aria-label={title} className={cn("relative rounded-2xl border border-zinc-200 bg-white/60 p-5 md:p-6 dark:border-zinc-800 dark:bg-zinc-900/40", className)}>
+    <section aria-label={title} className={cn("relative min-w-0 rounded-2xl border border-zinc-200 bg-white/60 p-5 md:p-6 dark:border-zinc-800 dark:bg-zinc-900/40", className)}>
       <span aria-hidden="true" className="pointer-events-none absolute -left-px -top-px h-4 w-4 rounded-tl-2xl border-l-2 border-t-2 border-purple-500" />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px h-4 w-4 rounded-br-2xl border-b-2 border-r-2 border-purple-500" />
       <div className="mb-5 flex items-baseline justify-between gap-4">
@@ -93,7 +93,7 @@ export function PlayerProfile({
   ];
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
       {/* Player card */}
       <Panel title="Player 1" meta="vectorbuilds.dev" className="lg:col-span-12">
         <div className="flex flex-col gap-6 md:flex-row md:items-center">
