@@ -122,8 +122,20 @@ export function NotesExplorer({ notes }: { notes: NoteMeta[] }) {
               >
                 <circle cx={h.x} cy={h.y} r={h.r + 6} className="fill-purple-500/10" />
                 <circle cx={h.x} cy={h.y} r={h.r} className={active ? "fill-purple-700 dark:fill-purple-200" : "fill-zinc-900 dark:fill-zinc-100"} />
-                <text x={h.x} y={h.y - h.r - 10} textAnchor="middle" className="fill-zinc-900 dark:fill-zinc-100 font-sans" fontSize="15" fontWeight={600}>
+                <text
+                  x={h.x}
+                  y={Math.max(18, h.y - h.spread - 10)}
+                  textAnchor="middle"
+                  className="fill-zinc-900 stroke-zinc-50 dark:fill-zinc-100 dark:stroke-zinc-950 font-sans"
+                  strokeWidth={4}
+                  paintOrder="stroke"
+                  fontSize="15"
+                  fontWeight={600}
+                >
                   {h.topic}
+                  <tspan className="fill-zinc-500 font-mono" fontSize="11" fontWeight={400} dx={6}>
+                    {h.count}
+                  </tspan>
                 </text>
                 <text x={h.x} y={h.y - h.r - 10 + 15} textAnchor="middle" className="fill-zinc-500 font-mono" fontSize="10.5">
                   {h.count}

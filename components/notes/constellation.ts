@@ -10,6 +10,8 @@ export interface Hub {
   x: number;
   y: number;
   r: number;
+  /** Radius of the cluster of stars around the hub, used to place the label clear of it. */
+  spread: number;
 }
 
 export interface Star {
@@ -46,7 +48,7 @@ export function layoutConstellation(notes: Pick<NoteMeta, "slug" | "title" | "ca
     const x = ring === 0 ? cx : cx + Math.cos(angle) * MAP_W * 0.36;
     const y = ring === 0 ? cy : cy + Math.sin(angle) * MAP_H * 0.34;
     const spread = 14 + 52 * Math.sqrt(items.length / max);
-    hubs.push({ topic, count: items.length, x, y, r: 5 + 7 * Math.sqrt(items.length / max) });
+    hubs.push({ topic, count: items.length, x, y, r: 5 + 7 * Math.sqrt(items.length / max), spread: spread + 10 });
 
     items
       .slice()
