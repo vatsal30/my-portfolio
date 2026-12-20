@@ -6,7 +6,7 @@ import type { InterestShelf } from "@/lib/interests";
  */
 export function TerminalLs({ shelves }: { shelves: InterestShelf[] }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#1f3a28] bg-[#070b08] font-mono text-[13px] leading-relaxed text-[#b8f5c8] shadow-[0_30px_80px_-30px_rgba(34,197,94,0.25)]">
+    <div style={{ fontFamily: "ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" }} className="overflow-hidden rounded-2xl border border-[#1f3a28] bg-[#070b08] text-[13px] leading-relaxed text-[#b8f5c8] shadow-[0_30px_80px_-30px_rgba(34,197,94,0.25)]">
       <div className="flex items-center gap-2 border-b border-[#1f3a28] px-4 py-3">
         <span className="h-3 w-3 rounded-full bg-[#f87171]" />
         <span className="h-3 w-3 rounded-full bg-[#fbbf24]" />

@@ -7,6 +7,8 @@ import { useTheme } from "next-themes";
  * Renders a ```mermaid block as a diagram in the browser. The mermaid library is only
  * downloaded on notes that have a diagram. If a diagram can't be drawn, the source shows.
  */
+const MERMAID_FONT = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
+
 export function Mermaid({ chart }: { chart: string }) {
   const id = useId().replace(/:/g, "");
   const ref = useRef<HTMLDivElement>(null);
@@ -24,7 +26,9 @@ export function Mermaid({ chart }: { chart: string }) {
           startOnLoad: false,
           securityLevel: "strict",
           theme: dark ? "dark" : "neutral",
-          fontFamily: readerTheme === "terminal" ? "ui-monospace, SFMono-Regular, Menlo, monospace" : "inherit",
+          // One fixed font that mermaid can measure, so labels fit their boxes in every reading theme.
+          fontFamily: MERMAID_FONT,
+          fontSize: 14,
         });
         const { svg } = await mermaid.render(`mmd-${id}-${dark ? "d" : "l"}`, chart);
         if (!cancelled) setSvg(svg);

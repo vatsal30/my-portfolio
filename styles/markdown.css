@@ -248,6 +248,6 @@ pre:hover .copy-code-btn {
 .reader-body .callout-info, .reader-body .callout-note, .reader-body .callout-abstract { border-left-color: #3b82f6; }
 
 /* Mermaid */
-.reader-body .mermaid-diagram { margin: 1.8em 0; padding: 1.25rem; border: 1px solid var(--r-border); border-radius: .75rem; overflow-x: auto; text-align: center; }
+.reader-body .mermaid-diagram { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 14px; line-height: 1.5; letter-spacing: 0; margin: 1.8em 0; padding: 1.25rem; border: 1px solid var(--r-border); border-radius: .75rem; overflow-x: auto; text-align: center; }
 .reader-body .mermaid-diagram svg { max-width: 100%; height: auto; margin: 0 auto; }
 .reader-body .mermaid-loading { font-size: .8rem; color: var(--r-muted); font-family: ui-monospace, monospace; }
