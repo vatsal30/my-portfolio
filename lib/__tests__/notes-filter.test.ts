@@ -31,6 +31,7 @@ describe("isPublishedNotePath", () => {
     expect(isPublishedNotePath("Learning/CLAUDE.md")).toBe(false);
     expect(isPublishedNotePath("Learning/.obsidian/workspace.md")).toBe(false);
     expect(isPublishedNotePath("Learning/Go/diagram.png")).toBe(false);
+    expect(isPublishedNotePath("Interview Prep/Content/System Design/diagrams/Uber.excalidraw.md")).toBe(false);
   });
 });
 

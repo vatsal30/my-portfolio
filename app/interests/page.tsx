@@ -6,10 +6,9 @@ import LLMWrapper from "@/components/LLMWrapper";
 import { getSpotifyTopTracks } from "@/lib/spotify";
 import { getTmdbRecentlyWatched } from "@/lib/tmdb";
 import { getAniListCurrentlyWatching } from "@/lib/anilist";
-import type { MediaItem } from "@/components/MediaGrid";
-import { ConsoleShelf } from "@/components/interests/ConsoleShelf";
+import MediaGrid, { MediaItem } from "@/components/MediaGrid";
 import { pageMetadata } from "@/lib/seo";
-import { PageHeader } from "@/components/ui/Liner";
+import { PageHeader, SectionHeader } from "@/components/ui/Liner";
 
 export const metadata = pageMetadata({
     path: "/interests",
@@ -88,21 +87,32 @@ My gaming backlog is maintained in a local 'games.md' file. At build/request tim
 
     return (
         <LLMWrapper llmContent={llmMarkdown}>
-            <div className="container mx-auto px-4 max-w-6xl pt-28 pb-24 space-y-12">
+            <div className="container mx-auto px-4 max-w-5xl pt-28 pb-24 space-y-20">
                 <PageHeader
                     eyebrow="Off the clock"
                     title="Interests"
                     intro="What I'm listening to, watching and playing right now, pulled live from Spotify, AniList, TMDB and my games list."
                 />
 
-                <ConsoleShelf
-                    shelves={[
-                        { id: "music", label: "Music", verb: "On repeat", items: topTracks },
-                        { id: "anime", label: "Anime", verb: "Watching now", items: anime },
-                        { id: "movies", label: "Movies & TV", verb: "Recently watched", items: movies },
-                        { id: "games", label: "Games", verb: "Playing", items: games },
-                    ]}
-                />
+                <section aria-labelledby="music-heading">
+                    <SectionHeader index="01" label="On repeat" id="music-heading" title="Top tracks on Spotify" />
+                    <MediaGrid items={topTracks} exportName="vatsal_music.json" layout="list" />
+                </section>
+
+                <section aria-labelledby="anime-heading">
+                    <SectionHeader index="02" label="Watching" id="anime-heading" title="Anime" />
+                    <MediaGrid items={anime} exportName="vatsal_anime.json" />
+                </section>
+
+                <section aria-labelledby="movies-heading">
+                    <SectionHeader index="03" label="Watched" id="movies-heading" title="Movies & TV" />
+                    <MediaGrid items={movies} exportName="vatsal_movies.json" />
+                </section>
+
+                <section aria-labelledby="games-heading">
+                    <SectionHeader index="04" label="Playing" id="games-heading" title="Games" />
+                    <MediaGrid items={games} exportName="vatsal_games.json" />
+                </section>
             </div>
         </LLMWrapper>
     );

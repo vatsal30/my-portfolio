@@ -54,3 +54,28 @@ export function resolveWikiLinks(body: string, notes: NoteRef[]): string {
     .map((chunk, i) => (i % 2 === 1 ? chunk : chunk.split(/(`[^`\n]*`)/).map((part, j) => (j % 2 === 1 ? part : rewrite(part))).join("")))
     .join("");
 }
+
+/**
+ * Embeds (![[...]]) point at vault files that are not published: pasted images,
+ * Excalidraw drawings, other notes. Note embeds become a link (or plain text if the
+ * note is private), and anything else becomes a short marker so the text still reads.
+ * Code is left alone.
+ */
+export function resolveEmbeds(body: string, notes: NoteRef[]): string {
+  const bySlug = new Map<string, NoteRef>();
+  for (const n of notes) {
+    bySlug.set(norm(fileName(n.path)), n);
+    if (!bySlug.has(norm(n.title))) bySlug.set(norm(n.title), n);
+  }
+  const rewrite = (text: string) =>
+    text.replace(/!\[\[([^\]|#]+)(#[^\]|]*)?(?:\|([^\]]+))?\]\]/g, (_whole, target: string) => {
+      const name = target.trim().split("/").pop() ?? target;
+      if (/\.(png|jpe?g|gif|svg|webp|bmp)$/i.test(name) || /excalidraw/i.test(target)) return "*(Diagram from the original note, not shown here.)*";
+      const note = bySlug.get(norm(name.replace(/\.md$/i, "")));
+      return note ? `See: [${note.title}](/notes/${note.slug})` : "";
+    });
+  return body
+    .split(/(^```[\s\S]*?^```[^\n]*$)/m)
+    .map((chunk, i) => (i % 2 === 1 ? chunk : chunk.split(/(`[^`\n]*`)/).map((part, j) => (j % 2 === 1 ? part : rewrite(part))).join("")))
+    .join("");
+}

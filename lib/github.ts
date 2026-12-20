@@ -89,6 +89,8 @@ export function isPublishedNotePath(path: string): boolean {
   const parts = path.split("/");
   if (parts.some((p) => p.startsWith("."))) return false;
   if (parts[parts.length - 1].toUpperCase() === "CLAUDE.MD") return false;
+  // Excalidraw drawings are stored as .excalidraw.md but hold drawing data, not readable text.
+  if (path.toLowerCase().endsWith(".excalidraw.md")) return false;
   if (EXCLUDED_PREFIXES.some((prefix) => path.startsWith(prefix))) return false;
   return PUBLISHED_PREFIXES.some((prefix) => path.startsWith(prefix));
 }
@@ -215,7 +217,7 @@ export async function getNotesList(): Promise<NoteMeta[]> {
 
     // 2. Fetch all file contents in parallel to extract real frontmatter metadata
     const notes = await Promise.all(
-      mdFiles.map(async (item): Promise<NoteMeta> => {
+      mdFiles.map(async (item): Promise<NoteMeta | null> => {
         const parts = item.path.split("/");
         const category = categoryOf(noteCategory(item.path));
         const fileName = parts[parts.length - 1].replace(/\.md$/, "");
@@ -230,6 +232,7 @@ export async function getNotesList(): Promise<NoteMeta[]> {
 
           const raw = await contentRes.text();
           const { data, content } = matter(raw);
+          if (data["excalidraw-plugin"]) return null;
 
           return {
             slug,
@@ -247,8 +250,10 @@ export async function getNotesList(): Promise<NoteMeta[]> {
       }),
     );
 
+    const published = notes.filter((n): n is NoteMeta => n !== null);
+
     // Sort: dated notes descending, undated notes alphabetically at the end
-    const sorted = notes.sort((a, b) => {
+    const sorted = published.sort((a, b) => {
       if (!a.date && !b.date) return a.title.localeCompare(b.title);
       if (!a.date) return 1;
       if (!b.date) return -1;

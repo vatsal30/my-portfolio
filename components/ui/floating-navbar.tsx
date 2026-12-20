@@ -13,6 +13,7 @@ import { usePathname } from "next/navigation";
 export const FloatingNav = ({
   navItems,
   className,
+  trailing,
 }: {
   navItems: {
     name: string;
@@ -20,6 +21,8 @@ export const FloatingNav = ({
     icon?: React.ReactNode;
   }[];
   className?: string;
+  /** Shown at the end of the bar on phones only, e.g. the theme switch. */
+  trailing?: React.ReactNode;
 }) => {
   const { scrollY } = useScroll();
   const [visible, setVisible] = useState(true);
@@ -66,7 +69,7 @@ export const FloatingNav = ({
           duration: 0.2,
         }}
         className={cn(
-          "flex max-w-fit fixed top-4 inset-x-0 mx-auto border border-zinc-200 dark:border-zinc-800 rounded-full bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md shadow-md z-[5000] px-6 py-3 items-center justify-center space-x-6",
+          "flex max-w-fit fixed top-4 inset-x-0 mx-auto border border-zinc-200 dark:border-zinc-800 rounded-full bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md shadow-md z-[5000] px-4 sm:px-6 py-3 items-center justify-center gap-5 sm:gap-6",
           className
         )}
       >
@@ -87,6 +90,12 @@ export const FloatingNav = ({
             </Link>
           );
         })}
+        {trailing && (
+          <span className="flex items-center gap-5 sm:hidden">
+            <span aria-hidden="true" className="h-4 w-px bg-zinc-300 dark:bg-zinc-700" />
+            {trailing}
+          </span>
+        )}
       </motion.div>
     </AnimatePresence>
   );
