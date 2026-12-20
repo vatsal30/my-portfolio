@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { yearsOfExperience } from "@/content/career";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -23,6 +24,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_DESCRIPTION = `Vatsal Vora is a senior software engineer in Pune, India, with ${yearsOfExperience()} years building backend and distributed systems, real-time platforms and ML-assisted products. Portfolio, writing and tools.`;
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
@@ -36,7 +39,7 @@ export const metadata: Metadata = {
     default: "Vatsal Vora | Senior Software Engineer: Backend, Distributed Systems & Applied AI",
     template: "%s | Vatsal Vora",
   },
-  description: "Vatsal Vora is a senior software engineer in Pune, India, with 5 years building backend and distributed systems, real-time platforms and ML-assisted products. Portfolio, writing and tools.",
+  description: SITE_DESCRIPTION,
   keywords: ["Vatsal Vora", "Senior Software Engineer", "Backend Engineer", "Distributed Systems", "Applied AI", "Python", "FastAPI", "Next.js", "Pune", "Portfolio"],
   authors: [{ name: "Vatsal Vora", url: "https://vectorbuilds.dev" }],
   creator: "Vatsal Vora",
@@ -45,13 +48,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://vectorbuilds.dev",
     title: "Vatsal Vora | Senior Software Engineer: Backend, Distributed Systems & Applied AI",
-    description: "Vatsal Vora is a senior software engineer in Pune, India, with 5 years building backend and distributed systems, real-time platforms and ML-assisted products. Portfolio, writing and tools.",
+    description: SITE_DESCRIPTION,
     siteName: "Vatsal Vora Portfolio",
   },
   twitter: {
     card: "summary_large_image",
     title: "Vatsal Vora | Senior Software Engineer: Backend, Distributed Systems & Applied AI",
-    description: "Vatsal Vora is a senior software engineer in Pune, India, with 5 years building backend and distributed systems, real-time platforms and ML-assisted products. Portfolio, writing and tools.",
+    description: SITE_DESCRIPTION,
     creator: "@vatsal30",
   },
   verification: {

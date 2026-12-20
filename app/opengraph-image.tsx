@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { yearsOfExperience } from "@/content/career";
 
 export const alt = "Vatsal Vora, Senior Software Engineer: backend, distributed systems and applied AI";
 export const size = { width: 1200, height: 630 };
@@ -30,7 +31,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 34, color: "#c084fc" }}>Backend · Distributed systems · Applied AI</div>
         </div>
         <div style={{ display: "flex", gap: 40, fontSize: 24, color: "#a1a1aa" }}>
-          <span>5 yrs in production</span>
+          <span>{yearsOfExperience()} yrs in production</span>
           <span>700+ enterprise customers</span>
           <span>Pune, India</span>
         </div>

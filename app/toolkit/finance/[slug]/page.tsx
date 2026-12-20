@@ -11,6 +11,8 @@ import { SwpCalculator } from "@/components/finance/calculators/SwpCalculator";
 import { EmergencyFundCalculator } from "@/components/finance/calculators/EmergencyFundCalculator";
 import { EmiCalculator } from "@/components/finance/calculators/EmiCalculator";
 import { RentVsBuyCalculator } from "@/components/finance/calculators/RentVsBuyCalculator";
+import { CarCalculator } from "@/components/finance/calculators/CarCalculator";
+import { XirrCalculator } from "@/components/finance/calculators/XirrCalculator";
 import { calculatorHref, calculators, type CalculatorSlug } from "@/lib/finance/catalog";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,6 +26,8 @@ const components: Record<CalculatorSlug, React.ComponentType> = {
   "emergency-fund": EmergencyFundCalculator,
   emi: EmiCalculator,
   "rent-vs-buy": RentVsBuyCalculator,
+  car: CarCalculator,
+  xirr: XirrCalculator,
 };
 
 type Params = { slug: string };

@@ -93,6 +93,75 @@ export function isPublishedNotePath(path: string): boolean {
   return PUBLISHED_PREFIXES.some((prefix) => path.startsWith(prefix));
 }
 
+/** Path segment after the published prefix, e.g. "Learning/Go/x.md" → ["Go", "x.md"]. */
+function publishedRest(path: string): string[] {
+  const prefix = PUBLISHED_PREFIXES.find((p) => path.startsWith(p)) ?? "";
+  return path.slice(prefix.length).split("/");
+}
+
+/**
+ * Category shown in the notes filter: the first folder inside the published area
+ * ("Learning/Go/x.md" → "Go", "Interview Prep/Content/System Design/…" → "System Design").
+ * Files sitting directly in the published root use the vault's top folder.
+ */
+export function noteCategory(path: string): string {
+  const rest = publishedRest(path);
+  return rest.length > 1 ? rest[0] : path.split("/")[0];
+}
+
+/**
+ * Folders that differ only in letter case ("FrontEnd" vs "Frontend") become one category,
+ * spelled the way most notes spell it.
+ */
+export function canonicalCategories(categories: string[]): (category: string) => string {
+  const counts = new Map<string, Map<string, number>>();
+  for (const c of categories) {
+    const byCase = counts.get(c.toLowerCase()) ?? new Map<string, number>();
+    byCase.set(c, (byCase.get(c) ?? 0) + 1);
+    counts.set(c.toLowerCase(), byCase);
+  }
+  return (category) => {
+    const byCase = counts.get(category.toLowerCase());
+    if (!byCase) return category;
+    return [...byCase.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+  };
+}
+
+/**
+ * One unique URL slug per note path. The slug is "<top folder>-<file name>", which is what
+ * every note had before; when two files share a name in different subfolders, the first one
+ * (in sorted path order) keeps that slug so existing links still work, and the others get
+ * their subfolders added: "Learning/SQL/Basics.md" → "learning-sql-basics".
+ */
+export function assignNoteSlugs(paths: string[]): Map<string, string> {
+  const fileName = (path: string) => path.split("/").pop()!.replace(/\.md$/, "");
+  const base = (path: string) => slugify(path.split("/")[0] + "-" + fileName(path));
+  const sorted = [...paths].sort();
+  const result = new Map<string, string>();
+  const used = new Set<string>();
+  const claimed = new Set<string>();
+
+  for (const path of sorted) {
+    let slug = base(path);
+    if (claimed.has(slug)) {
+      const folders = publishedRest(path).slice(0, -1);
+      slug = slugify([path.split("/")[0], ...folders, fileName(path)].join("-"));
+    }
+    claimed.add(base(path));
+    // Last resort for exotic clashes: number it.
+    let unique = slug;
+    for (let n = 2; used.has(unique); n++) unique = `${slug}-${n}`;
+    used.add(unique);
+    result.set(path, unique);
+  }
+  return result;
+}
+
+/** GitHub contents URL with every path segment encoded ("#", "?", "%" and spaces are safe). */
+function contentsUrl(path: string): string {
+  return `https://api.github.com/repos/${NOTES_REPO}/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
+}
+
 function extractExcerpt(content: string, maxLength = 200): string {
   return content
     .replace(/^#{1,6}\s+.+$/gm, "")       // strip headings
@@ -104,11 +173,13 @@ function extractExcerpt(content: string, maxLength = 200): string {
     .slice(0, maxLength);
 }
 
-// In-memory cache to avoid redundant API calls during build
-let _notesListCache: NoteMeta[] | null = null;
+// In-memory cache so one build or warm server doesn't refetch the vault for every page.
+// It expires with the same hourly window as the fetch cache, so new notes still appear.
+const NOTES_CACHE_MS = 60 * 60 * 1000;
+let _notesListCache: { at: number; notes: NoteMeta[] } | null = null;
 
 export async function getNotesList(): Promise<NoteMeta[]> {
-  if (_notesListCache) return _notesListCache;
+  if (_notesListCache && Date.now() - _notesListCache.at < NOTES_CACHE_MS) return _notesListCache.notes;
 
   try {
     const headers = getHeaders(false);
@@ -139,17 +210,20 @@ export async function getNotesList(): Promise<NoteMeta[]> {
       (item) => item.type === "blob" && isPublishedNotePath(item.path),
     );
 
+    const slugs = assignNoteSlugs(mdFiles.map((item) => item.path));
+    const categoryOf = canonicalCategories(mdFiles.map((item) => noteCategory(item.path)));
+
     // 2. Fetch all file contents in parallel to extract real frontmatter metadata
     const notes = await Promise.all(
       mdFiles.map(async (item): Promise<NoteMeta> => {
         const parts = item.path.split("/");
-        const category = parts[0];
-        const fileName = parts[parts.length - 1].replace(".md", "");
-        const slug = slugify(category + "-" + fileName);
+        const category = categoryOf(noteCategory(item.path));
+        const fileName = parts[parts.length - 1].replace(/\.md$/, "");
+        const slug = slugs.get(item.path)!;
 
         try {
           const contentRes = await fetch(
-            `https://api.github.com/repos/${NOTES_REPO}/contents/${item.path}`,
+            contentsUrl(item.path),
             { headers: rawHeaders, next: { revalidate: 3600 } },
           );
           if (!contentRes.ok) throw new Error(`HTTP ${contentRes.status}`);
@@ -181,7 +255,7 @@ export async function getNotesList(): Promise<NoteMeta[]> {
       return new Date(b.date).getTime() - new Date(a.date).getTime();
     });
 
-    _notesListCache = sorted;
+    _notesListCache = { at: Date.now(), notes: sorted };
     return sorted;
   } catch (error) {
     console.error("Error fetching notes:", error);
@@ -198,7 +272,7 @@ export async function getNoteContent(slug: string): Promise<string | null> {
     const headers = getHeaders(true);
 
     const res = await fetch(
-      `https://api.github.com/repos/${NOTES_REPO}/contents/${note.path}`,
+      contentsUrl(note.path),
       { headers, next: { revalidate: 3600 } },
     );
     if (!res.ok) {

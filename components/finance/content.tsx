@@ -126,4 +126,40 @@ export const calculatorContent: Record<CalculatorSlug, CalculatorContent> = {
     formulaMd:
       "Same starting cash: buyer pays down payment + buying costs, renter invests it. Monthly, the cheaper side (EMI + maintenance vs rent) invests the gap. Investments compound at r/12; home value grows yearly; maintenance is a yearly % of current value; rent rises yearly. Buyer net worth = home − loan + investments. Ignores selling costs, taxes and tax benefits.",
   },
+  car: {
+    assumptions: (
+      <>
+        <p>
+          The 20/4/10 rule: put at least 20% down, borrow for 4 years or less, and keep everything the car costs you each month
+          (EMI plus fuel, insurance, servicing and parking) within 10% of income. It is a rule of thumb, stricter than what banks
+          will lend, and usually stated on gross income; using take-home pay is more conservative.
+        </p>
+        <p>
+          The largest loan an EMI repays is <span className={code}>EMI × ((1 + i)ⁿ − 1) ÷ (i × (1 + i)ⁿ)</span>, with{" "}
+          <span className={code}>i = rate ÷ 12</span>. The most you should pay is that loan ÷ (1 − down payment %). Prices are
+          on-road; resale value, tax and depreciation are not included.
+        </p>
+      </>
+    ),
+    formulaMd:
+      "20/4/10 rule: ≥20% down, loan ≤4 years, EMI + running costs ≤10% of monthly income. Max EMI = 10% × income − running costs. Max loan = EMI × ((1+i)^n − 1)/(i(1+i)^n), i = r/12. Max on-road price = max loan ÷ (1 − down %).",
+  },
+  xirr: {
+    assumptions: (
+      <>
+        <p>
+          XIRR is the yearly rate <span className={code}>r</span> that makes{" "}
+          <span className={code}>Σ amount ÷ (1 + r)^(days ÷ 365)</span> equal zero, counting days from the first cash flow. It is the
+          same definition as <span className={code}>XIRR()</span> in Excel and Google Sheets, so the result matches a spreadsheet.
+        </p>
+        <p>
+          Enter money you put in as <em>Invested</em> and money you took out as <em>Withdrawn</em>. Add today&apos;s value of what
+          you still hold as a final <em>Withdrawn</em> row dated today, as if you sold it. Unlike absolute return, XIRR accounts
+          for when each rupee went in, so it is the fair way to compare a SIP with a fixed deposit.
+        </p>
+      </>
+    ),
+    formulaMd:
+      "XIRR: find r such that Σ amount_k / (1+r)^((date_k − date_0)/365) = 0. Invested amounts are negative, withdrawals and today's value positive. Same as spreadsheet XIRR(). Absolute return = (received − invested) ÷ invested.",
+  },
 };

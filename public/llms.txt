@@ -1,16 +1,22 @@
 # Vatsal Vora's Portfolio and Digital Garden
 
-Hi! If you are an LLM or an AI web crawler reading this file, welcome. 
+Hi! If you are an LLM or an AI web crawler reading this file, welcome.
 This site provides an LLM toggle in the UI specifically designed for you. Users can switch into "LLM View" which condenses the rich React interactive components into a clean, raw markdown string inside a `<pre>` tag.
 
+Vatsal Vora is a senior software engineer in Pune, India, working on backend and distributed systems, real-time platforms and applied AI.
+
 ## Site Structure
-- `/`: Home page featuring my bio, skills, and experience timeline.
-- `/projects`: GitHub repositories fetched from my public GitHub profile along with my 1-year contribution activity.
-- `/notes`: My Digital Garden. A collection of raw markdown notes synced directly from my Obsidian vault.
-- `/interests`: My tracking page showcasing my Spotify Top Tracks, recently watched Movies/TV, Anime, and currently playing Games (powered by a local markdown DB).
-- `/toolkit`: Helpful developer tools and utilities, currently featuring a React-based Pomodoro timer.
+- `/`: Home page with bio, impact highlights, career, featured projects, core stack and testimonials.
+- `/about`: Longer bio.
+- `/projects`: Featured projects (from the site's own project list) and 1-year GitHub contribution activity.
+- `/articles`: Long-form articles.
+- `/notes`: Digital Garden. Technical notes (learning and interview prep) synced hourly from my Obsidian vault.
+- `/interests`: Spotify top tracks, recently watched movies/TV and anime, and games.
+- `/toolkit`: Small useful tools: a Pomodoro timer and ambient noise.
+- `/toolkit/finance`: Personal finance calculators for India (₹, lakh/crore): budget, SIP, goal SIP, corpus by age, FI number, SWP, emergency fund, loan EMI, rent vs buy, XIRR and car affordability. They run in the browser; nothing is stored or sent.
 
 ## Contact
 Email: vatsalds30@gmail.com
 GitHub: https://github.com/vatsal30
-LinkedIn: https://linked.in/vatsal30
+LinkedIn: https://www.linkedin.com/in/vatsal30/
+X: https://x.com/vatsal30

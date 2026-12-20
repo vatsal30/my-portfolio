@@ -27,7 +27,7 @@ export default async function NotesPage() {
 This page serves as a Digital Garden—a collection of raw markdown notes, thoughts, and technical writings synced directly from a remote GitHub repository. 
 
 ### 📡 Remote Fetching Strategy
-Instead of shipping markdown files within the Next.js bundle, this page utilizes the \`fetch\` API to dynamically pull the latest markdown files from a dedicated public repository branch. This allows me to publish new notes directly from Obsidian or mobile without triggering a full Vercel rebuild of the entire portfolio.
+Instead of shipping markdown files within the Next.js bundle, this page uses the \`fetch\` API with a read-only token to pull markdown from my private Obsidian vault repository on GitHub. Only the technical folders (Learning, and the content part of Interview Prep) are published; plans, trackers and personal notes stay private. Pages refresh every hour, so new notes appear without a full Vercel rebuild.
 
 ### 📝 Parsing Engine
 Once fetched, the raw markdown data is parsed using \`gray-matter\` to extract the frontmatter metadata (title, date, tags). The body is then fed into \`react-markdown\` (alongside \`rehype-highlight\` and \`remark-gfm\`) to render syntax-highlighted code blocks, tables, and typography beautifully within the Tailwind CSS typography prose constraint.
@@ -47,7 +47,7 @@ ${notes.map(note => `- [${note.title}](/notes/${note.slug}) (Published: ${note.d
                         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Digital Garden</h1>
                     </div>
                     <p className="text-lg text-zinc-600 dark:text-zinc-400 text-pretty">
-                        A collection of my notes, thoughts, and writings. These are public notes directly synced from my Obsidian vault on GitHub.
+                        Technical notes from my Obsidian vault: what I&apos;m learning and my interview prep material, synced from GitHub every hour.
                     </p>
                 </header>
 
