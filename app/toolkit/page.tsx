@@ -37,7 +37,7 @@ Both components sit inside glassmorphic Tailwind CSS cards that instantly sync w
         <LLMWrapper llmContent={llmMarkdown}>
             <div className="container mx-auto px-4 max-w-5xl pt-24 pb-16 space-y-12">
                 <header className="space-y-4 max-w-3xl">
-                    <h1 className="text-5xl md:text-7xl font-black tracking-[-0.04em] leading-[0.92] text-balance">Toolkit</h1>
+                    <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Toolkit</h1>
                     <p className="text-lg text-zinc-600 dark:text-zinc-400 text-pretty">
                         Small, useful tools and scripts I&apos;ve built to lock in and boost daily productivity.
                     </p>

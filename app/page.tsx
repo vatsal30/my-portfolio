@@ -9,7 +9,6 @@ import { HeroInteractive } from "@/components/HeroInteractive";
 import { FadeIn, HeroFadeIn } from "@/components/ui/FadeIn";
 import { LiveTimeIST } from "@/components/LiveTimeIST";
 import { SITE_URL } from "@/lib/seo";
-import { SectionHeading } from "@/components/SectionHeading";
 
 const CareerTabs = dynamic(() => import('@/components/CareerTabs').then(mod => mod.CareerTabs));
 const InfiniteMovingCards = dynamic(() => import('@/components/ui/InfiniteMovingCards').then(mod => mod.InfiniteMovingCards));
@@ -70,132 +69,125 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
       />
       <div className="container mx-auto px-4 max-w-5xl pt-24 pb-16 space-y-32 relative z-10">
-        {/* 1. Hero: editorial, left-aligned; the name is the display moment */}
-        <section className="relative w-full pt-10 md:pt-20">
-          <HeroFadeIn className="relative z-10 grid gap-10 md:grid-cols-[1fr_auto] md:items-start md:gap-16">
-            {/* Portrait with aura toggle (first on mobile, right column on desktop) */}
-            <div className="md:order-2 md:pt-4">
-              <HeroInteractive />
+        {/* 1. Hero Section V2 (Minimalist) */}
+        <section className="min-h-[70vh] flex flex-col justify-center items-center relative w-full overflow-visible py-20 pb-10">
+          <HeroFadeIn className="relative z-10 w-full flex flex-col items-center text-center mt-12 md:mt-0">
+            {/* Minimal Portrait with Aura State */}
+            <HeroInteractive />
+
+            {/* Phonetic Name & Noun */}
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-zinc-900 dark:text-white mb-4">
+              Vatsal Vora
+            </h1>
+            <p className="text-base md:text-lg font-medium text-zinc-800 dark:text-zinc-200 mb-4 text-balance">
+              {/* TODO(vatsal): confirm the public title; content/career.ts lists "Senior Developer" at HCLTech. */}
+              Senior Software Engineer <span className="text-zinc-400 dark:text-zinc-600" aria-hidden="true">·</span>{" "}
+              <span className="text-purple-700 dark:text-purple-300">Backend, distributed systems &amp; applied AI</span>
+            </p>
+            <p className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-6">
+              <MapPin size={12} aria-hidden="true" /> Pune, India
+            </p>
+            
+            <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 text-xs md:text-sm font-mono text-zinc-600 dark:text-zinc-400 mb-8 px-4 py-2 border border-zinc-200 dark:border-zinc-800 rounded-full bg-zinc-50 dark:bg-zinc-900/50">
+                <span>/væt.səl/</span>
+                <span className="opacity-50">•</span>
+                <span>noun</span>
+                <span className="opacity-50">•</span>
+                <LiveTimeIST />
+                <span className="opacity-50">•</span>
+                <LofiWidget />
             </div>
 
-            <div className="md:order-1 min-w-0">
-              <h1 className="text-[clamp(3.25rem,10vw,6rem)] font-black tracking-[-0.04em] leading-[0.88] text-zinc-900 dark:text-white">
-                Vatsal Vora
-              </h1>
-              <p className="mt-6 text-xl md:text-3xl font-semibold tracking-[-0.02em] leading-tight text-zinc-900 dark:text-zinc-100 text-balance">
-                {/* TODO(vatsal): confirm the public title; content/career.ts lists "Senior Developer" at HCLTech. */}
-                Senior Software Engineer.{" "}
-                <span className="text-purple-700 dark:text-purple-300">Backend, distributed systems &amp; applied&nbsp;AI.</span>
+            {/* Bio Paragraphs */}
+            <div className="max-w-xl mx-auto space-y-5 text-sm md:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty text-center">
+              <p>
+                I build products that don&apos;t just look good, but <span className="underline decoration-purple-500 decoration-wavy underline-offset-4 text-zinc-900 dark:text-zinc-200 font-medium hover:text-purple-600 dark:hover:text-purple-400 transition-colors">actually work</span> when it matters. Full-stack by trade, architect by mindset.
               </p>
+              <p>
+                I&apos;m the one you call for the <span className="underline decoration-purple-500 decoration-wavy underline-offset-4 text-zinc-900 dark:text-zinc-200 font-medium hover:text-purple-600 dark:hover:text-purple-400 transition-colors">&quot;impossible&quot; bugs</span>. I genuinely enjoy the detective work of untangling complex messes into clean code.
+              </p>
+            </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm font-mono text-zinc-600 dark:text-zinc-400">
-                <span>/væt.səl/</span>
-                <span aria-hidden="true" className="opacity-50">·</span>
-                <span>noun</span>
-                <span aria-hidden="true" className="opacity-50">·</span>
-                <span className="inline-flex items-center gap-1"><MapPin size={12} aria-hidden="true" /> Pune, India</span>
-                <span aria-hidden="true" className="opacity-50">·</span>
-                <LiveTimeIST />
-                <span aria-hidden="true" className="opacity-50">·</span>
-                <LofiWidget />
-              </div>
-
-              {/* Bio */}
-              <div className="mt-8 max-w-xl space-y-4 text-base md:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
-                <p>
-                  I build products that don&apos;t just look good, but <span className="underline decoration-purple-500 decoration-wavy underline-offset-4 text-zinc-900 dark:text-zinc-200 font-medium">actually work</span> when it matters. Full-stack by trade, architect by mindset.
-                </p>
-                <p>
-                  I&apos;m the one you call for the <span className="underline decoration-purple-500 decoration-wavy underline-offset-4 text-zinc-900 dark:text-zinc-200 font-medium">&quot;impossible&quot; bugs</span>. I genuinely enjoy the detective work of untangling complex messes into clean code.
-                </p>
-              </div>
-
-              {/* Calls to action */}
-              <div className="mt-10 flex flex-wrap items-center gap-3">
-                <a
-                  href="https://x.com/messages/compose?recipient_id=vatsal30"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-5 py-3 rounded-lg bg-purple-700 hover:bg-purple-800 dark:bg-purple-400 dark:hover:bg-purple-300 text-white dark:text-zinc-950 text-sm font-semibold transition-colors shadow-[0_6px_20px_-8px_rgb(126_34_206/0.6)]"
-                >
-                  <Briefcase size={14} aria-hidden="true" />
-                  <span>Available for Hire</span>
-                </a>
-                <a
-                  href="mailto:vatsalds30@gmail.com"
-                  className="flex items-center gap-2 px-5 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 text-sm font-semibold transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600"
-                >
-                  <Mail size={14} aria-hidden="true" />
-                  <span>Email Me</span>
-                </a>
-                <a
-                  href="/resume.pdf"
-                  download="Vatsal_Vora_Resume.pdf"
-                  className="flex items-center gap-2 px-5 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 text-sm font-semibold transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600"
-                >
-                  <Download size={14} aria-hidden="true" />
-                  <span>Resume</span>
-                </a>
-              </div>
-
-              {/* Mobile-only social links (the dock carries them on desktop) */}
-              <div className="flex items-center gap-6 mt-8 md:hidden text-zinc-600 dark:text-zinc-400">
+            {/* Call to Actions - Terminal Style */}
+            <div className="flex flex-wrap items-center justify-center gap-4 mt-12">
+              <a
+                href="https://x.com/messages/compose?recipient_id=vatsal30"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-semibold transition-all hover:scale-105 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+              >
+                <Briefcase size={14} aria-hidden="true" />
+                <span>Available for Hire</span>
+              </a>
+              <a
+                href="mailto:vatsalds30@gmail.com"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-transparent border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-semibold transition-all hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+              >
+                <Mail size={14} aria-hidden="true" />
+                <span>Email Me</span>
+              </a>
+              <a
+                href="/resume.pdf"
+                download="Vatsal_Vora_Resume.pdf"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-transparent border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-semibold transition-all hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:border-zinc-400 dark:hover:border-zinc-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+              >
+                <Download size={14} aria-hidden="true" />
+                <span>Resume</span>
+              </a>
+            </div>
+            
+            {/* Mobile-Only Social Links (Moved from Dock) */}
+            <div className="flex items-center justify-center gap-6 mt-10 md:hidden text-zinc-600 dark:text-zinc-400">
                 <a href="https://github.com/vatsal30" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"><Github size={20} aria-hidden="true" /></a>
                 <a href="https://linkedin.com/in/vatsal30" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"><Linkedin size={20} aria-hidden="true" /></a>
                 <a href="https://x.com/vatsal30" target="_blank" rel="noopener noreferrer" aria-label="Twitter/X Profile" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"><FaXTwitter size={20} aria-hidden="true" /></a>
                 <a href="https://www.instagram.com/vatsal._.30/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"><FaInstagram size={20} aria-hidden="true" /></a>
                 <a href="mailto:vatsalds30@gmail.com" aria-label="Send an Email" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"><Mail size={20} aria-hidden="true" /></a>
-              </div>
             </div>
+
           </HeroFadeIn>
         </section>
 
-        {/* 2. Impact ledger (facts from content/career.ts): one ruled row, no cards */}
-        <section aria-labelledby="highlights-heading" className="-mt-12 md:-mt-8">
+        {/* 2. Impact highlights (facts from content/career.ts) */}
+        <section aria-labelledby="highlights-heading" className="-mt-16">
           <FadeIn>
             <h2 id="highlights-heading" className="sr-only">Highlights</h2>
-            <dl className="grid grid-cols-2 md:grid-cols-4 border-y border-zinc-300 dark:border-zinc-800">
-              {highlights.map((h, i) => {
-                const [, num, suffix] = h.value.match(/^([\d.,]+)\s*(.*)$/) ?? [null, h.value, ""];
-                return (
-                  <div
-                    key={h.label}
-                    className={[
-                      "py-6 md:py-8 pr-4",
-                      i % 2 === 1 ? "pl-4 md:pl-6 border-l border-zinc-300 dark:border-zinc-800" : "",
-                      i >= 2 ? "border-t md:border-t-0 border-zinc-300 dark:border-zinc-800" : "",
-                      i === 2 ? "md:pl-6 md:border-l" : "",
-                    ].join(" ")}
-                  >
-                    <dt className="sr-only">{h.label}</dt>
-                    <dd className="flex items-baseline gap-1 text-5xl md:text-6xl font-black tracking-[-0.04em] leading-none text-zinc-900 dark:text-white tabular-nums">
-                      {num}
-                      {suffix && <span className="text-2xl md:text-3xl tracking-[-0.02em] text-purple-700 dark:text-purple-300">{suffix}</span>}
-                    </dd>
-                    <dd className="mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-100">{h.label}</dd>
-                    <dd className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{h.context}</dd>
-                  </div>
-                );
-              })}
-            </dl>
+            <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+              {highlights.map((h) => (
+                <li
+                  key={h.label}
+                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-4 md:p-5"
+                >
+                  <p className="text-2xl md:text-3xl font-black tracking-tight text-zinc-900 dark:text-white tabular-nums">{h.value}</p>
+                  <p className="mt-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">{h.label}</p>
+                  <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{h.context}</p>
+                </li>
+              ))}
+            </ul>
           </FadeIn>
         </section>
 
         {/* 3. Career */}
         <section>
           <FadeIn>
-            <SectionHeading
-              title="Career"
-              action={
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+              <div>
+                <span className="text-zinc-600 dark:text-zinc-400 font-mono tracking-widest uppercase text-sm">So Far</span>
+                <h2 className="text-4xl md:text-5xl font-bold mt-1 flex items-center gap-4">
+                  Career
+                </h2>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-sm text-zinc-600 dark:text-zinc-400 font-medium hidden md:block">Need a copy?</span>
                 <a
                   href="/resume.pdf"
                   download="Vatsal_Vora_Resume.pdf"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors shadow-sm"
                 >
                   <Download size={16} aria-hidden="true" /> Resume
                 </a>
-              }
-            />
+              </div>
+            </div>
 
             <CareerTabs />
           </FadeIn>
@@ -204,17 +196,15 @@ export default function Home() {
         {/* 4. Projects preview */}
         <section>
           <FadeIn>
-            <SectionHeading
-              title="Featured Projects"
-              action={
-                <Link
-                  href="/projects"
-                  className="hidden md:flex items-center gap-2 text-purple-700 dark:text-purple-300 font-semibold hover:gap-3 transition-all"
-                >
-                  View all projects <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              }
-            />
+            <div className="flex items-end justify-between mb-8">
+              <h2 className="text-3xl font-bold">Featured Projects</h2>
+              <Link
+                href="/projects"
+                className="hidden md:flex items-center gap-2 text-purple-600 dark:text-purple-400 font-medium hover:gap-3 transition-all"
+              >
+                View all projects <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
 
             <FeaturedProjects />
 
@@ -230,8 +220,8 @@ export default function Home() {
         {/* 5. Core stack */}
         <section>
           <FadeIn>
-            <SectionHeading title="Core Stack" className="mb-4 md:mb-5" />
-            <div className="mb-8">
+            <div className="mb-10 lg:mb-14">
+              <h2 className="text-3xl lg:text-5xl font-bold tracking-tight mb-4">Core Stack</h2>
               <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
                 I&apos;m a generalist at heart who can build with anything, but here&apos;s the core stack I&apos;ve spent the most time with:
               </p>
@@ -243,9 +233,14 @@ export default function Home() {
         {/* 6. Testimonials */}
         <section>
           <FadeIn>
-            <SectionHeading title="Testimonials" className="mb-4 md:mb-6" />
+            <div className="flex flex-col mb-4">
+              <span className="text-zinc-600 dark:text-zinc-400 font-mono tracking-widest uppercase text-sm">What people say about me</span>
+              <h2 className="text-4xl md:text-5xl font-bold mt-1">
+                Testimonials
+              </h2>
+            </div>
 
-            <div className="w-full relative overflow-hidden rounded-2xl">
+            <div className="w-full relative overflow-hidden mt-8 rounded-2xl">
               <InfiniteMovingCards items={testimonialsData} speed="slow" />
             </div>
           </FadeIn>

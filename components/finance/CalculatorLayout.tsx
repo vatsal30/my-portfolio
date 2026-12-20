@@ -26,7 +26,7 @@ export function CalculatorLayout({ slug, assumptions, llmContent, children }: Ca
             <ArrowLeft size={14} aria-hidden="true" /> Finance calculators
           </Link>
           <div className="space-y-3">
-            <h1 className="text-4xl md:text-5xl font-black tracking-[-0.035em] leading-[0.95] text-balance">{meta.title}</h1>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">{meta.title}</h1>
             <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl text-pretty">{meta.description}</p>
           </div>
           <nav aria-label="Finance calculators" className="-mx-4 px-4 overflow-x-auto">

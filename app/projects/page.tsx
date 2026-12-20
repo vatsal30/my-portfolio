@@ -35,7 +35,7 @@ ${featuredProjects.map(repo => `- **${repo.title}**: ${repo.description || "No d
         <LLMWrapper llmContent={llmMarkdown}>
             <div className="container mx-auto px-4 max-w-5xl pt-24 pb-16 space-y-16">
                 <header className="space-y-4">
-                    <h1 className="text-5xl md:text-7xl font-black tracking-[-0.04em] leading-[0.92] text-balance">Projects &amp; Code</h1>
+                    <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Projects & Code</h1>
                     <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl text-pretty">
                         A showcase of my recent work, open-source contributions, and side projects. I build things to solve problems and learn new technologies.
                     </p>

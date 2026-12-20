@@ -43,7 +43,7 @@ export default function FinanceIndexPage() {
           >
             <ArrowLeft size={14} aria-hidden="true" /> Toolkit
           </Link>
-          <h1 className="text-5xl md:text-7xl font-black tracking-[-0.04em] leading-[0.92] text-balance">Finance calculators</h1>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Finance calculators</h1>
           <p className="text-lg text-zinc-600 dark:text-zinc-400 text-pretty">
             The spreadsheets I use for my own planning, rebuilt as small, honest calculators: Indian rupees and lakh/crore
             formatting, every assumption editable, and today&apos;s money shown next to the big future numbers.
