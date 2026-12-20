@@ -16,6 +16,10 @@ export interface MediaItem {
     popularity?: number;  // e.g., 85 map for Spotify
     status?: string;      // e.g. AniList "CURRENT", "COMPLETED"
     progress?: { current: number; total?: number }; // e.g. episodes watched of total
+    genres?: string[];
+    startedAt?: string;   // ISO date, when known
+    completedAt?: string; // ISO date, when known
+    updatedAt?: string;   // ISO date of the last change, when known
 }
 
 interface MediaGridProps {

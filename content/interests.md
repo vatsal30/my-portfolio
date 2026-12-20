@@ -1,28 +1,29 @@
 ---
-# Powers the Interests page ("player profile"). Edit freely: nothing here is fetched.
-# Gear: things I use off the clock. kind picks the icon: console, camera, coffee, books, server, music.
-gear:
-  - name: "PlayStation 5"
-    kind: console
-    note: "Story games like Ghost of Tsushima and Spider-Man"
-  - name: "Fujifilm X-M5"
-    kind: camera
-    note: "My camera"
-  - name: "Bialetti Moka Express"
-    kind: coffee
-    note: "3-cup, with Blue Tokai beans"
-  - name: "CLRS and Knuth"
-    kind: books
-    note: "Computer science fundamentals"
-  - name: "Home lab"
-    kind: server
-    note: "Self-hosting, like Immich for photos"
-# Achievements I want to show. The page also adds ones it can count by itself
-# (years shipping, notes published, calculators built).
-achievements:
-  - title: "Day one"
-    detail: "Was at Pune's first Comic Con, March 2026"
-    icon: ticket
+# Powers the Interests page. Edit freely: nothing here is fetched.
+#
+# picks: favourites with one line on why, shown as "Recommendations".
+#   category: music | anime | movies | games
+#   A pick with no reason is not shown, so the page never shows an empty quote.
+picks: []
+#  - category: anime
+#    title: "Title as you'd write it"
+#    reason: "One line on why it's worth your time"
+#    url: "https://anilist.co/anime/..."   # optional
+#
+# photos: your own shots for the photo journal. Put the files in public/photos/.
+#   A photo is shown only when its file exists.
+photos: []
+#  - src: "/photos/2026-09-ella.jpg"
+#    caption: "Nine Arches Bridge, Ella"
+#    date: "2026-09"
+#    alt: "Train crossing a stone bridge in the hills"
+#
+# log: hand-written changelog lines, merged with what Spotify, AniList and TMDB report.
+#   category: music | anime | movies | games
+log: []
+#  - date: "2026-12-14"
+#    category: movies
+#    text: "Watched <title> in theatres"
 ---
 
-This file powers the gear and achievement parts of the Interests page.
+This file powers the recommendations, photo journal and hand-written changelog on the Interests page.

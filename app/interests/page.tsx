@@ -1,33 +1,24 @@
 import LLMWrapper from "@/components/LLMWrapper";
 import { pageMetadata } from "@/lib/seo";
-import { PageHeader } from "@/components/ui/Liner";
-import { PlayerProfile } from "@/components/interests/PlayerProfile";
-import { getInterests, getProfileExtras } from "@/lib/interests";
-import { getNotesList } from "@/lib/github";
-import { calculators } from "@/lib/finance/catalog";
-import { careerStart, yearsOfExperience } from "@/content/career";
+import { PageHeader, SectionHeader } from "@/components/ui/Liner";
+import { getInterests } from "@/lib/interests";
+import { Changelog } from "@/components/interests/Changelog";
+import { Picks } from "@/components/interests/Picks";
+import { PhotoJournal } from "@/components/interests/PhotoJournal";
+import { TasteMap } from "@/components/interests/TasteMap";
+import { NowPlayingStatus } from "@/components/interests/NowPlayingStatus";
 
 export const metadata = pageMetadata({
     path: "/interests",
     title: "Interests",
-    description: "What Vatsal Vora is currently listening to, watching and playing, as a game-style player profile.",
+    description: "What Vatsal Vora is listening to, watching and playing: a changelog, recommendations, photos and a taste map.",
 });
 
-/** Share of the current career year already done, for the XP bar. */
-function levelProgress(now = new Date()): number {
-    const start = careerStart();
-    const months = (now.getFullYear() - start.year) * 12 + (now.getMonth() + 1 - start.month);
-    return (((months % 12) + 12) % 12) / 12;
-}
-
 export default async function InterestsPage() {
-    const [shelves, notes] = await Promise.all([getInterests(), getNotesList()]);
-    const { gear, achievements } = getProfileExtras();
-    const byId = Object.fromEntries(shelves.map((s) => [s.id, s.items]));
-    const topTracks = byId.music ?? [];
-    const movies = byId.movies ?? [];
-    const anime = byId.anime ?? [];
-    const games = byId.games ?? [];
+    const data = await getInterests();
+    const { tracks: topTracks, movies, anime, games } = data.raw;
+    let n = 0;
+    const idx = () => String(++n).padStart(2, "0");
 
     const llmMarkdown = `
 # Engineering The Interests Dashboard
@@ -54,21 +45,39 @@ My gaming backlog is maintained in a local 'games.md' file. At build/request tim
 
     return (
         <LLMWrapper llmContent={llmMarkdown}>
-            <div className="container mx-auto px-4 max-w-6xl pt-28 pb-32 space-y-12">
-                <PageHeader
-                    eyebrow="Off the clock"
-                    title="Interests"
-                    intro="My off-hours as a player profile: what I'm playing, watching and listening to, pulled live from Spotify, AniList, TMDB and my games list."
-                />
-                <PlayerProfile
-                    shelves={shelves}
-                    gear={gear}
-                    achievements={achievements}
-                    level={yearsOfExperience()}
-                    levelProgress={levelProgress()}
-                    notesCount={notes.length}
-                    calculatorsCount={calculators.length}
-                />
+            <div className="container mx-auto px-4 max-w-6xl pt-28 pb-32 space-y-24">
+                <div className="space-y-5">
+                    <PageHeader
+                        eyebrow="Off the clock"
+                        title="Interests"
+                        intro="What I'm listening to, watching and playing, kept like a changelog. It updates itself from Spotify, AniList, TMDB and my games list."
+                    />
+                    <NowPlayingStatus />
+                </div>
+
+                <section aria-labelledby="log-heading">
+                    <SectionHeader index={idx()} label="Changelog" id="log-heading" title="What changed lately" />
+                    <Changelog music={data.music} log={data.log} />
+                </section>
+
+                {data.picks.length > 0 && (
+                    <section aria-labelledby="picks-heading">
+                        <SectionHeader index={idx()} label="Recommendations" id="picks-heading" title="If you only try a few" />
+                        <Picks picks={data.picks} />
+                    </section>
+                )}
+
+                {data.photos.length > 0 && (
+                    <section aria-labelledby="photos-heading">
+                        <SectionHeader index={idx()} label="Photo journal" id="photos-heading" title="Photos I have taken" />
+                        <PhotoJournal photos={data.photos} />
+                    </section>
+                )}
+
+                <section aria-labelledby="taste-heading">
+                    <SectionHeader index={idx()} label="Taste map" id="taste-heading" title="What it all adds up to" />
+                    <TasteMap {...data.taste} />
+                </section>
             </div>
         </LLMWrapper>
     );
