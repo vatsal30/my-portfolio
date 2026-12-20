@@ -3,134 +3,112 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
 import { NoteMeta } from "@/lib/github";
-import { Search, Folder } from "lucide-react";
+import { Search } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-export default function NotesList({ notes, basePath = "/notes" }: { notes: NoteMeta[], basePath?: string }) {
-    const [searchQuery, setSearchQuery] = useState("");
-    const [activeTag, setActiveTag] = useState<string | null>(null);
-    const searchInputRef = useRef<HTMLInputElement>(null);
+export default function NotesList({ notes, basePath = "/notes" }: { notes: NoteMeta[]; basePath?: string }) {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeTag, setActiveTag] = useState<string | null>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
-    // Keyboard shortcut for Search (Cmd+K or Ctrl+K)
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-                e.preventDefault();
-                searchInputRef.current?.focus();
-            }
-        };
+  // Cmd+K / Ctrl+K focuses the search box.
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
-        window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
-    }, []);
+  // Topics with how many notes each holds, biggest first.
+  const topics = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const n of notes) counts.set(n.category, (counts.get(n.category) ?? 0) + 1);
+    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }, [notes]);
 
-    // Extract unique top-level folder names for filter buttons
-    const filterCategories = useMemo(() => {
-        return Array.from(new Set(notes.map(note => note.category))).sort();
-    }, [notes]);
+  const filteredNotes = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return notes.filter((note) => {
+      const matchesSearch =
+        !q || note.title.toLowerCase().includes(q) || (note.tags?.some((t) => t.toLowerCase().includes(q)) ?? false);
+      const matchesCategory = !activeTag || note.category === activeTag;
+      return matchesSearch && matchesCategory;
+    });
+  }, [notes, searchQuery, activeTag]);
 
-    // Filter notes based on search (title + tags) and active category
-    const filteredNotes = useMemo(() => {
-        return notes.filter((note) => {
-            const q = searchQuery.toLowerCase();
-            const matchesSearch = note.title.toLowerCase().includes(q) ||
-                (note.tags?.some(t => t.toLowerCase().includes(q)) ?? false);
-            const matchesCategory = !activeTag || note.category === activeTag;
-            return matchesSearch && matchesCategory;
-        });
-    }, [notes, searchQuery, activeTag]);
-
-    return (
-        <div className="space-y-6">
-            {/* Search and Filter Controls */}
-            <div className="space-y-4">
-                <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <Search size={18} className="text-zinc-500 group-focus-within:text-[#ab75ff] transition-colors" />
-                    </div>
-                    <input
-                        ref={searchInputRef}
-                        type="text"
-                        placeholder={`Search by title...`}
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-zinc-100 dark:bg-[#0a0a0c] border border-zinc-300 dark:border-zinc-800 focus:border-purple-400 dark:focus:border-[#ab75ff]/50 rounded-lg py-3 pl-11 pr-16 focus:outline-none focus:ring-1 focus:ring-purple-400/50 dark:focus:ring-[#ab75ff]/50 transition-all text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
-                    />
-                    <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
-                        <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded bg-zinc-900 border border-zinc-800 text-[10px] font-medium text-zinc-500">
-                            <span className="text-xs">⌘</span>K
-                        </kbd>
-                    </div>
-                </div>
-
-                {filterCategories.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                        <button
-                            onClick={() => setActiveTag(null)}
-                            className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${activeTag === null
-                                    ? "bg-[#bf8bfa] text-white"
-                                    : "bg-purple-950/30 border border-purple-900/50 text-purple-200 hover:bg-purple-900/50"
-                                }`}
-                        >
-                            All
-                        </button>
-                        {filterCategories.map(category => (
-                            <button
-                                key={category}
-                                onClick={() => setActiveTag(category)}
-                                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${activeTag === category
-                                        ? "bg-[#bf8bfa] text-white"
-                                        : "bg-purple-950/30 border border-purple-900/50 text-purple-200 hover:bg-purple-900/50"
-                                    }`}
-                            >
-                                {category}
-                            </button>
-                        ))}
-                    </div>
-                )}
-            </div>
-
-            {/* Notes List */}
-            {filteredNotes.length > 0 ? (
-                <div className="space-y-4">
-                    {filteredNotes.map((note) => (
-                        <Link
-                            key={note.slug}
-                            href={`${basePath}/${note.slug}`}
-                            className="group block p-5 rounded-xl border border-zinc-200 dark:border-zinc-800/60 bg-white/50 dark:bg-[#111113] hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
-                        >
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                                <div className="flex items-center gap-3">
-                                    {basePath === '/notes' && <Folder size={18} className="text-zinc-400" />}
-                                    <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                                        {note.title}
-                                    </h2>
-                                </div>
-                                {note.date && (
-                                    <time className="text-sm text-zinc-500 font-mono shrink-0">
-                                        {note.date}
-                                    </time>
-                                )}
-                            </div>
-
-                            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3 line-clamp-2">
-                                {note.excerpt}
-                            </p>
-
-                            <div className="flex gap-2">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400">
-                                    {note.category}
-                                </span>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-            ) : (
-                <div className="py-12 text-center text-zinc-600 dark:text-zinc-400 border border-dashed border-zinc-300 dark:border-zinc-700/50 rounded-xl bg-zinc-50/50 dark:bg-zinc-900/20">
-                    <Search size={32} className="mx-auto mb-4 opacity-20" />
-                    <p className="text-base font-medium">No results found</p>
-                    <p className="text-sm mt-1">Try adjusting your search or category filter.</p>
-                </div>
-            )}
-        </div>
+  const chip = (active: boolean) =>
+    cn(
+      "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+      active
+        ? "border-purple-700 bg-purple-700 text-white dark:border-purple-300 dark:bg-purple-300 dark:text-zinc-950"
+        : "border-zinc-300 text-zinc-700 hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500",
     );
+
+  return (
+    <div className="space-y-8">
+      <div className="space-y-4">
+        <div className="relative">
+          <Search size={16} aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-zinc-400" />
+          <label htmlFor="notes-search" className="sr-only">
+            Search notes
+          </label>
+          <input
+            id="notes-search"
+            ref={searchInputRef}
+            type="search"
+            placeholder="Search notes"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full border-0 border-b border-zinc-300 bg-transparent py-3 pl-7 pr-12 text-zinc-900 placeholder:text-zinc-400 focus:border-purple-700 focus:outline-none focus:ring-0 dark:border-zinc-700 dark:text-zinc-100 dark:focus:border-purple-300"
+          />
+          <kbd className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 rounded border border-zinc-300 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 sm:inline">
+            ⌘K
+          </kbd>
+        </div>
+
+        {topics.length > 0 && (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
+            <button type="button" onClick={() => setActiveTag(null)} aria-pressed={activeTag === null} className={chip(activeTag === null)}>
+              All <span className="opacity-60">{notes.length}</span>
+            </button>
+            {topics.map(([topic, count]) => (
+              <button key={topic} type="button" onClick={() => setActiveTag(topic)} aria-pressed={activeTag === topic} className={chip(activeTag === topic)}>
+                {topic} <span className="opacity-60">{count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500" aria-live="polite">
+        {filteredNotes.length} {filteredNotes.length === 1 ? "note" : "notes"}
+      </p>
+
+      {filteredNotes.length > 0 ? (
+        <ol className="border-t border-zinc-200 dark:border-zinc-800">
+          {filteredNotes.map((note) => (
+            <li key={note.slug} className="border-b border-zinc-200 dark:border-zinc-800">
+              <Link href={`${basePath}/${note.slug}`} className="group block py-5">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h2 className="text-base md:text-lg font-semibold text-zinc-900 transition-colors group-hover:text-purple-700 dark:text-zinc-100 dark:group-hover:text-purple-300">
+                    {note.title}
+                  </h2>
+                  <span className="shrink-0 font-mono text-[11px] uppercase tracking-widest text-zinc-500">{note.category}</span>
+                </div>
+                {note.excerpt && <p className="mt-1.5 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">{note.excerpt}</p>}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="border-y border-dashed border-zinc-300 py-12 text-center text-sm text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
+          {notes.length === 0 ? "Notes couldn't be loaded right now." : "No notes match that search or topic."}
+        </p>
+      )}
+    </div>
+  );
 }

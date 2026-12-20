@@ -1,10 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
-import { FaXTwitter } from "react-icons/fa6";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { featuredProjects } from "@/content/projects";
 import { careerStart } from "@/content/career";
-import { LiveTimeIST } from "@/components/LiveTimeIST";
-import { RecordSleeve } from "./RecordSleeve";
 import { careerSpans, trackLength } from "./careerSpans";
 
 const ROLE = "Senior Software Engineer";
@@ -15,7 +13,7 @@ type Track = { title: string; sub: string; len?: string; href?: string };
 /**
  * Home hero as a record: the cover on the left, the back of the sleeve on the right
  * with career as Side A (lengths read years:months) and projects as Side B.
- * The sleeve keeps its own cobalt colours in light and dark mode.
+ * The sleeve keeps its own cobalt colours in light and dark mode. Kept exactly as Vatsal picked it.
  */
 export function LinerNotesHero() {
   const since = careerStart().year;
@@ -23,12 +21,22 @@ export function LinerNotesHero() {
   const sideB: Track[] = featuredProjects.slice(0, 4).map((p) => ({ title: p.title, sub: p.date, href: p.href ?? p.link }));
 
   return (
-    <div className="overflow-x-clip bg-[#1638b8] text-[#f3f1ea] selection:bg-[#f3f1ea] selection:text-[#1638b8]">
+    <div className="bg-[#1638b8] text-[#f3f1ea] selection:bg-[#f3f1ea] selection:text-[#1638b8]">
       <section
         aria-labelledby="hero-name"
         className="container mx-auto grid max-w-6xl gap-12 px-4 pt-28 pb-20 md:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-16"
       >
-        <RecordSleeve since={since} />
+        {/* Cover */}
+        <div className="relative aspect-square w-full max-w-[34rem] overflow-hidden bg-[#0f2a8f] shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55)]">
+          <Image src="/images/avatar.jpg" alt="" fill priority sizes="(min-width: 1024px) 34rem, 100vw" className="object-cover grayscale contrast-125 mix-blend-luminosity opacity-70" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f2a8f] via-transparent to-transparent" aria-hidden="true" />
+          <p className="absolute left-5 top-5 font-mono text-xs uppercase tracking-[0.2em] text-[#f3f1ea]/80">VV-{since}</p>
+          <h1 id="hero-name" className="absolute bottom-5 left-5 right-5 text-[clamp(3rem,9vw,6rem)] font-bold leading-[0.85] tracking-[-0.045em]">
+            Vatsal
+            <br />
+            Vora
+          </h1>
+        </div>
 
         <div className="lg:pt-6">
           <p className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-balance">
@@ -43,7 +51,7 @@ export function LinerNotesHero() {
           <Tracklist side="B" label="Projects" tracks={sideB} />
 
           <p className="mt-6 text-xs text-[#f3f1ea]/65">
-            Side A lengths are years:months. Recorded in Pune, India, since {since}. Local time <LiveTimeIST />.
+            Side A lengths are years:months. Recorded in Pune, India, since {since}.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -71,12 +79,6 @@ export function LinerNotesHero() {
             </a>
           </div>
 
-          {/* The floating dock holds these on desktop. */}
-          <div className="mt-8 flex items-center gap-6 text-[#f3f1ea]/80 md:hidden">
-            <a href="https://github.com/vatsal30" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="hover:text-white"><Github size={20} aria-hidden="true" /></a>
-            <a href="https://www.linkedin.com/in/vatsal30/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="hover:text-white"><Linkedin size={20} aria-hidden="true" /></a>
-            <a href="https://x.com/vatsal30" target="_blank" rel="noopener noreferrer" aria-label="X profile" className="hover:text-white"><FaXTwitter size={20} aria-hidden="true" /></a>
-          </div>
         </div>
       </section>
     </div>

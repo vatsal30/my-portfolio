@@ -1,7 +1,6 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { Music, Film, Gamepad2, Tv } from "lucide-react";
 
 import LLMWrapper from "@/components/LLMWrapper";
 import { getSpotifyTopTracks } from "@/lib/spotify";
@@ -9,10 +8,11 @@ import { getTmdbRecentlyWatched } from "@/lib/tmdb";
 import { getAniListCurrentlyWatching } from "@/lib/anilist";
 import MediaGrid, { MediaItem } from "@/components/MediaGrid";
 import { pageMetadata } from "@/lib/seo";
+import { PageHeader, SectionHeader } from "@/components/ui/Liner";
 
 export const metadata = pageMetadata({
     path: "/interests",
-    title: "Interests & Tracker",
+    title: "Interests",
     description: "What Vatsal Vora is currently listening to, watching and playing.",
 });
 
@@ -87,55 +87,32 @@ My gaming backlog is maintained in a local 'games.md' file. At build/request tim
 
     return (
         <LLMWrapper llmContent={llmMarkdown}>
-            <div className="container mx-auto px-4 max-w-5xl pt-24 pb-16 space-y-20">
-                <header className="space-y-4">
-                    <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Interests & Tracking</h1>
-                    <p className="text-lg text-zinc-600 dark:text-zinc-400 text-pretty">
-                        A live look at what I&apos;m listening to, watching, and playing right now.
-                    </p>
-                </header>
+            <div className="container mx-auto px-4 max-w-5xl pt-28 pb-24 space-y-20">
+                <PageHeader
+                    eyebrow="Off the clock"
+                    title="Interests"
+                    intro="What I'm listening to, watching and playing right now, pulled live from Spotify, AniList, TMDB and my games list."
+                />
 
-                {/* Music Section */}
-                <section>
-                    <MediaGrid
-                        title="Spotify Top Tracks"
-                        icon={<Music className="text-purple-500" />}
-                        items={topTracks}
-                        exportName="vatsal_music.json"
-                        layout="list"
-                    />
+                <section aria-labelledby="music-heading">
+                    <SectionHeader index="01" label="On repeat" id="music-heading" title="Top tracks on Spotify" />
+                    <MediaGrid items={topTracks} exportName="vatsal_music.json" layout="list" />
                 </section>
 
-                {/* Anime Section */}
-                <section>
-                    <MediaGrid
-                        title="Anime"
-                        icon={<Tv className="text-purple-500" />}
-                        items={anime}
-                        exportName="vatsal_anime.json"
-                    />
+                <section aria-labelledby="anime-heading">
+                    <SectionHeader index="02" label="Watching" id="anime-heading" title="Anime" />
+                    <MediaGrid items={anime} exportName="vatsal_anime.json" />
                 </section>
 
-                {/* Movies & TV Section */}
-                <section>
-                    <MediaGrid
-                        title="Movies & TV"
-                        icon={<Film className="text-purple-500" />}
-                        items={movies}
-                        exportName="vatsal_movies.json"
-                    />
+                <section aria-labelledby="movies-heading">
+                    <SectionHeader index="03" label="Watched" id="movies-heading" title="Movies & TV" />
+                    <MediaGrid items={movies} exportName="vatsal_movies.json" />
                 </section>
 
-                {/* Games Section */}
-                <section>
-                    <MediaGrid
-                        title="Games"
-                        icon={<Gamepad2 className="text-orange-500" />}
-                        items={games}
-                        exportName="vatsal_games.json"
-                    />
+                <section aria-labelledby="games-heading">
+                    <SectionHeader index="04" label="Playing" id="games-heading" title="Games" />
+                    <MediaGrid items={games} exportName="vatsal_games.json" />
                 </section>
-
             </div>
         </LLMWrapper>
     );

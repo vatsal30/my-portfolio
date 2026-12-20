@@ -5,6 +5,7 @@ import { ArrowRight, Download } from "lucide-react";
 
 import LLMWrapper from "@/components/LLMWrapper";
 import { LinerNotesHero } from "@/components/home/LinerNotesHero";
+import { SectionHeader } from "@/components/ui/Liner";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SITE_URL } from "@/lib/seo";
 
@@ -12,9 +13,7 @@ const CareerTabs = dynamic(() => import('@/components/CareerTabs').then(mod => m
 const InfiniteMovingCards = dynamic(() => import('@/components/ui/InfiniteMovingCards').then(mod => mod.InfiniteMovingCards));
 const TechStack = dynamic(() => import('@/components/TechStack').then(mod => mod.TechStack));
 const FeaturedProjects = dynamic(() => import('@/components/FeaturedProjects'));
-const LocationWidget = dynamic(() => import('@/components/LocationWidget').then(mod => mod.LocationWidget));
 const GitHubCommitsWidget = dynamic(() => import('@/components/GitHubCommitsWidget').then(mod => mod.GitHubCommitsWidget));
-const AbacusClickerWidget = dynamic(() => import('@/components/AbacusClickerWidget').then(mod => mod.AbacusClickerWidget));
 
 import { testimonialsData } from "@/content/testimonials";
 import { highlights } from "@/content/highlights";
@@ -67,118 +66,79 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
       />
       <LinerNotesHero />
-      <div className="container mx-auto px-4 max-w-5xl pt-24 pb-16 space-y-32 relative z-10">
-        {/* 2. Impact highlights (facts from content/career.ts) */}
-        <section aria-labelledby="highlights-heading">
+      <div className="container mx-auto px-4 max-w-5xl pt-20 pb-24 space-y-24 md:space-y-28 relative z-10">
+        {/* Impact: facts from content/career.ts */}
+        <section aria-labelledby="impact-heading">
           <FadeIn>
-            <h2 id="highlights-heading" className="sr-only">Highlights</h2>
-            <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-              {highlights.map((h) => (
-                <li
-                  key={h.label}
-                  className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/40 p-4 md:p-5"
-                >
-                  <p className="text-2xl md:text-3xl font-black tracking-tight text-zinc-900 dark:text-white tabular-nums">{h.value}</p>
-                  <p className="mt-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">{h.label}</p>
-                  <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{h.context}</p>
+            <SectionHeader index="01" label="Impact" />
+            <h2 id="impact-heading" className="sr-only">Impact</h2>
+            <ul className="grid grid-cols-2 md:grid-cols-4 gap-y-8">
+              {highlights.map((h, i) => (
+                <li key={h.label} className={i % 4 === 0 ? "pr-4" : "pr-4 md:border-l md:border-zinc-200 md:dark:border-zinc-800 md:pl-6"}>
+                  <p className="text-3xl md:text-4xl font-semibold tracking-tight tabular-nums text-zinc-900 dark:text-zinc-50">{h.value}</p>
+                  <p className="mt-2 text-sm font-medium text-zinc-800 dark:text-zinc-200">{h.label}</p>
+                  <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{h.context}</p>
                 </li>
               ))}
             </ul>
           </FadeIn>
         </section>
 
-        {/* 3. Career */}
-        <section>
+        <section aria-labelledby="experience-heading">
           <FadeIn>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-              <div>
-                <span className="text-zinc-600 dark:text-zinc-400 font-mono tracking-widest uppercase text-sm">So Far</span>
-                <h2 className="text-4xl md:text-5xl font-bold mt-1 flex items-center gap-4">
-                  Career
-                </h2>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-sm text-zinc-600 dark:text-zinc-400 font-medium hidden md:block">Need a copy?</span>
-                <a
-                  href="/resume.pdf"
-                  download="Vatsal_Vora_Resume.pdf"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors shadow-sm"
-                >
-                  <Download size={16} aria-hidden="true" /> Resume
+            <SectionHeader
+              index="02"
+              label="Experience"
+              id="experience-heading"
+              title="What I've shipped, role by role"
+              action={
+                <a href="/resume.pdf" download="Vatsal_Vora_Resume.pdf" className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-purple-700 dark:hover:text-purple-300">
+                  <Download size={13} aria-hidden="true" /> Resume
                 </a>
-              </div>
-            </div>
-
+              }
+            />
             <CareerTabs />
           </FadeIn>
         </section>
 
-        {/* 4. Projects preview */}
-        <section>
+        <section aria-labelledby="work-heading">
           <FadeIn>
-            <div className="flex items-end justify-between mb-8">
-              <h2 className="text-3xl font-bold">Featured Projects</h2>
-              <Link
-                href="/projects"
-                className="hidden md:flex items-center gap-2 text-purple-600 dark:text-purple-400 font-medium hover:gap-3 transition-all"
-              >
-                View all projects <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-
+            <SectionHeader
+              index="03"
+              label="Selected work"
+              id="work-heading"
+              title="Things I've built"
+              action={
+                <Link href="/projects" className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 hover:text-purple-700 dark:hover:text-purple-300">
+                  All projects <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              }
+            />
             <FeaturedProjects />
-
-            <Link
-              href="/projects"
-              className="md:hidden flex items-center justify-center gap-2 w-full py-4 rounded-xl border border-zinc-200 dark:border-zinc-800 text-purple-600 dark:text-purple-400 font-medium"
-            >
-              View all projects <ArrowRight size={16} aria-hidden="true" />
-            </Link>
           </FadeIn>
         </section>
 
-        {/* 5. Core stack */}
-        <section>
+        <section aria-labelledby="stack-heading">
           <FadeIn>
-            <div className="mb-10 lg:mb-14">
-              <h2 className="text-3xl lg:text-5xl font-bold tracking-tight mb-4">Core Stack</h2>
-              <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-                I&apos;m a generalist at heart who can build with anything, but here&apos;s the core stack I&apos;ve spent the most time with:
-              </p>
-            </div>
+            <SectionHeader index="04" label="Stack" id="stack-heading" title="Tools I reach for most" />
             <TechStack />
           </FadeIn>
         </section>
 
-        {/* 6. Testimonials */}
-        <section>
+        <section aria-labelledby="testimonials-heading">
           <FadeIn>
-            <div className="flex flex-col mb-4">
-              <span className="text-zinc-600 dark:text-zinc-400 font-mono tracking-widest uppercase text-sm">What people say about me</span>
-              <h2 className="text-4xl md:text-5xl font-bold mt-1">
-                Testimonials
-              </h2>
-            </div>
-
-            <div className="w-full relative overflow-hidden mt-8 rounded-2xl">
+            <SectionHeader index="05" label="References" id="testimonials-heading" title="What people I've worked with say" />
+            <div className="w-full relative overflow-hidden rounded-2xl">
               <InfiniteMovingCards items={testimonialsData} speed="slow" />
             </div>
           </FadeIn>
         </section>
 
-        {/* 7. Widgets row */}
-        <section>
+        <section aria-labelledby="activity-heading">
           <FadeIn>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 h-auto md:h-[220px]">
-                <div className="h-full w-full relative md:col-span-1">
-                    <LocationWidget />
-                </div>
-                <div className="h-full w-full md:col-span-2">
-                    <GitHubCommitsWidget username="vatsal30" />
-                </div>
-                <div className="h-full w-full md:col-span-1">
-                    <AbacusClickerWidget />
-                </div>
+            <SectionHeader index="06" label="Activity" id="activity-heading" title="Recent commits on GitHub" />
+            <div className="h-[220px]">
+              <GitHubCommitsWidget username="vatsal30" />
             </div>
           </FadeIn>
         </section>
