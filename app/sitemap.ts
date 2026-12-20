@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects",
     "/notes",
     "/interests",
+    "/interests/ratings",
     "/toolkit",
     FINANCE_BASE_PATH,
     ...calculators.map((c) => calculatorHref(c.slug)),
