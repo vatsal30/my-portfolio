@@ -41,10 +41,13 @@ export function resolveWikiLinks(body: string, notes: NoteRef[]): string {
   }
 
   const rewrite = (text: string) =>
-    text.replace(/(!?)\[\[([^\]|#]+)(#[^\]|]*)?(?:\|([^\]]+))?\]\]/g, (whole, bang: string, target: string, _heading: string, alias?: string) => {
+    // "\|" is how Obsidian writes the alias pipe inside a table cell.
+    text.replace(/(!?)\[\[([^\]|#\\]*)(#[^\]|\\]*)?(?:\\?\|([^\]]+))?\]\]/g, (whole, bang: string, target: string, heading: string | undefined, alias?: string) => {
       if (bang) return whole;
-      const label = (alias ?? target).trim();
-      const slug = bySlug.get(norm(target));
+      const name = target.trim().split("/").pop() ?? "";
+      const label = (alias ?? (name || (heading ?? "").replace(/^#+\s*/, ""))).trim();
+      if (!name) return label; // link to a heading in the same note
+      const slug = bySlug.get(norm(name.replace(/\.md$/i, "")));
       return slug ? `[${label.replace(/[[\]]/g, "")}](/notes/${slug})` : label;
     });
 
