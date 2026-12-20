@@ -1,6 +1,6 @@
 import { getNotesList, type NoteMeta } from "@/lib/github";
 import LLMWrapper from "@/components/LLMWrapper";
-import NotesList from "@/components/NotesList";
+import { NotesExplorer } from "@/components/notes/NotesExplorer";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/ui/Liner";
 
@@ -37,13 +37,13 @@ ${notes.map(note => `- [${note.title}](/notes/${note.slug}) (Published: ${note.d
 
     return (
         <LLMWrapper llmContent={llmMarkdown}>
-            <div className="container mx-auto px-4 max-w-3xl pt-28 pb-24 space-y-10">
+            <div className="container mx-auto px-4 max-w-5xl pt-28 pb-24 space-y-10">
                 <PageHeader
                     eyebrow="Digital garden"
-                    title="Notes"
+                    title="A map of what I'm learning"
                     intro="Technical notes from my Obsidian vault on backend, system design, Go, Python, SQL, AWS and AI, synced from GitHub every hour."
                 />
-                <NotesList notes={notes} />
+                <NotesExplorer notes={notes} />
             </div>
         </LLMWrapper>
     );
