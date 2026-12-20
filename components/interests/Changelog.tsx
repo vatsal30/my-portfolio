@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Category, LogEntry, MusicPeriod } from "@/lib/interests";
-import { CATEGORY_LABEL } from "@/lib/interests";
+import { CATEGORY_LABEL, type Category, type LogEntry, type MusicPeriod } from "@/lib/interestsShared";
 import { cn } from "@/lib/utils";
 
 const TABS: Category[] = ["music", "anime", "movies", "games"];

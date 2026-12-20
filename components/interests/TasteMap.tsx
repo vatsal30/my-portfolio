@@ -1,4 +1,4 @@
-import type { Bar } from "@/lib/interests";
+import type { Bar } from "@/lib/interestsShared";
 
 function Bars({ title, note, bars }: { title: string; note: string; bars: Bar[] }) {
   const max = Math.max(1, ...bars.map((b) => b.value));

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Photo } from "@/lib/interests";
+import type { Photo } from "@/lib/interestsShared";
 
 /** My own photos, in a quiet masonry grid with a caption under each. */
 export function PhotoJournal({ photos }: { photos: Photo[] }) {

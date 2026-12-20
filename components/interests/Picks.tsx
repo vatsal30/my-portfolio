@@ -1,4 +1,4 @@
-import { CATEGORY_LABEL, type Pick } from "@/lib/interests";
+import { CATEGORY_LABEL, type Pick } from "@/lib/interestsShared";
 
 /** Recommendations: a few favourites, each with one line on why. */
 export function Picks({ picks }: { picks: Pick[] }) {
