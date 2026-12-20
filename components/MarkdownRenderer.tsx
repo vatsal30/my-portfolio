@@ -8,6 +8,7 @@ import "highlight.js/styles/github-dark.css";
 import { CodeBlockWithCopy } from "./CodeBlockWithCopy";
 import { Mermaid } from "./notes/Mermaid";
 import { remarkCallouts, remarkHighlight } from "@/lib/remarkObsidian";
+import { headingId } from "@/lib/noteBody";
 
 interface MarkdownRendererProps {
     content: string;
@@ -24,7 +25,17 @@ function textOf(node: ElementContent | Element): string {
  * so this file only decides structure: code blocks, diagrams, links and tables.
  */
 export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
+    // Same ids, in the same order, as tableOfContents() in lib/noteBody.ts.
+    const seen = new Map<string, number>();
+    const idFor = (node: Element | undefined) => {
+        const base = headingId(node ? textOf(node) : "");
+        const n = (seen.get(base) ?? 0) + 1;
+        seen.set(base, n);
+        return n > 1 ? `${base}-${n}` : base;
+    };
     const components: Components = {
+        h2: ({ node, ...props }) => <h2 id={idFor(node)} {...props} />,
+        h3: ({ node, ...props }) => <h3 id={idFor(node)} {...props} />,
         pre: ({ node, children, ...props }) => {
             const code = node?.children.find((c): c is Element => c.type === "element" && c.tagName === "code");
             const classes = (code?.properties?.className as string[] | undefined) ?? [];

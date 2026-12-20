@@ -82,3 +82,46 @@ export function resolveEmbeds(body: string, notes: NoteRef[]): string {
     .map((chunk, i) => (i % 2 === 1 ? chunk : chunk.split(/(`[^`\n]*`)/).map((part, j) => (j % 2 === 1 ? part : rewrite(part))).join("")))
     .join("");
 }
+
+/** Heading id used for in-page links and the contents list: "Why it's asked?" → "why-its-asked". */
+export function headingId(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[`*_~[\]()]/g, "")
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}
+
+export interface TocItem {
+  id: string;
+  text: string;
+  depth: 2 | 3;
+}
+
+/** "## " and "### " headings outside code, for the contents sidebar. Duplicate ids get -2, -3… */
+export function tableOfContents(body: string): TocItem[] {
+  const seen = new Map<string, number>();
+  const out: TocItem[] = [];
+  let inFence = false;
+  for (const line of body.split("\n")) {
+    if (/^\s*```/.test(line)) inFence = !inFence;
+    if (inFence) continue;
+    const m = /^(##|###)\s+(.+?)\s*#*\s*$/.exec(line);
+    if (!m) continue;
+    const text = m[2].replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[`*_]/g, "").trim();
+    const base = headingId(text);
+    const n = (seen.get(base) ?? 0) + 1;
+    seen.set(base, n);
+    out.push({ id: n > 1 ? `${base}-${n}` : base, text, depth: m[1].length as 2 | 3 });
+  }
+  return out;
+}
+
+/** Rough reading time at 220 words a minute, code counted at half weight. */
+export function readingMinutes(body: string): number {
+  const code = (body.match(/```[\s\S]*?```/g) ?? []).join(" ");
+  const prose = body.replace(/```[\s\S]*?```/g, " ");
+  const words = prose.split(/\s+/).filter(Boolean).length + code.split(/\s+/).filter(Boolean).length / 2;
+  return Math.max(1, Math.round(words / 220));
+}

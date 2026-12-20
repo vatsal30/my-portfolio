@@ -7,7 +7,7 @@ import MarkdownRenderer from "@/components/MarkdownRenderer";
 import { MarkdownErrorBoundary } from "@/components/MarkdownErrorBoundary";
 import "@/styles/markdown.css";
 import { pageMetadata } from "@/lib/seo";
-import { resolveEmbeds, resolveWikiLinks, splitTitle } from "@/lib/noteBody";
+import { readingMinutes, resolveEmbeds, resolveWikiLinks, splitTitle, tableOfContents } from "@/lib/noteBody";
 import { NoteReader } from "@/components/notes/NoteReader";
 
 export const revalidate = 3600;
@@ -45,7 +45,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
 
   return (
     <LLMWrapper llmContent={`# ${noteTitle}\n\n${contentBody}`}>
-      <NoteReader title={noteTitle} category={meta?.category} date={meta?.date}>
+      <NoteReader title={noteTitle} category={meta?.category} date={meta?.date || undefined} tags={meta?.tags} minutes={readingMinutes(contentBody)} toc={tableOfContents(contentBody)}>
         <MarkdownErrorBoundary>
           <MarkdownRenderer content={contentBody} />
         </MarkdownErrorBoundary>

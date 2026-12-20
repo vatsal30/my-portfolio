@@ -18,8 +18,7 @@ export function Mermaid({ chart }: { chart: string }) {
 
   useEffect(() => {
     let cancelled = false;
-    const readerTheme = ref.current?.closest("[data-reader-theme]")?.getAttribute("data-reader-theme");
-    const dark = readerTheme === "terminal" || resolvedTheme === "dark";
+    const dark = resolvedTheme === "dark";
     import("mermaid")
       .then(async ({ default: mermaid }) => {
         mermaid.initialize({
