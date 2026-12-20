@@ -8,6 +8,18 @@ const TOKEN_ENDPOINT = `https://accounts.spotify.com/api/token`;
 const TOP_TRACKS_ENDPOINT = `https://api.spotify.com/v1/me/top/tracks`;
 const NOW_PLAYING_ENDPOINT = `https://api.spotify.com/v1/me/player/currently-playing`;
 
+/** Log what Spotify said when a call fails (status and Spotify's own message only, never tokens). */
+async function logSpotifyFailure(what: string, res: Response) {
+    let detail = "";
+    try {
+        const body = await res.clone().json();
+        detail = body?.error?.message ?? body?.error_description ?? body?.error ?? "";
+    } catch {
+        /* not JSON */
+    }
+    console.error(`[Spotify] ${what} failed: HTTP ${res.status}${detail ? ` (${String(detail).slice(0, 200)})` : ""}`);
+}
+
 const getAccessToken = async () => {
     const basic = Buffer.from(`${client_id}:${client_secret}`).toString('base64');
     const response = await fetch(TOKEN_ENDPOINT, {
@@ -21,6 +33,7 @@ const getAccessToken = async () => {
             refresh_token: refresh_token || '',
         }),
     });
+    if (!response.ok) await logSpotifyFailure("token refresh", response);
     return response.json();
 };
 
@@ -53,6 +66,10 @@ export const getSpotifyTopTracks = async (range: SpotifyRange = "medium_term"): 
             next: { revalidate: 3600 }
         });
 
+        if (!res.ok) {
+            await logSpotifyFailure(`top tracks (${range})`, res);
+            return [];
+        }
         const data = await res.json();
 
         if (!data.items) return [];
@@ -96,6 +113,10 @@ export const getSpotifyTopArtists = async (range: SpotifyRange = "medium_term"):
             headers: { Authorization: `Bearer ${access_token}` },
             next: { revalidate: 3600 },
         });
+        if (!res.ok) {
+            await logSpotifyFailure(`top artists (${range})`, res);
+            return [];
+        }
         const data = await res.json();
         if (!Array.isArray(data.items)) return [];
         return data.items.map((a: { name: string; genres?: string[]; external_urls?: { spotify?: string } }) => ({

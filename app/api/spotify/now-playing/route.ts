@@ -5,7 +5,8 @@ export async function GET() {
     try {
         const response = await getNowPlaying();
 
-        if (!response || response.status === 204 || response.status > 400) {
+        if (!response || response.status === 204 || response.status >= 400) {
+            if (response && response.status >= 400) console.error(`[Spotify] now playing failed: HTTP ${response.status}`);
             return NextResponse.json({ isPlaying: false });
         }
 
