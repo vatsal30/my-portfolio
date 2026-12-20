@@ -1,5 +1,6 @@
 // GitHub API helper
 import matter from "gray-matter";
+import { unstable_cache } from "next/cache";
 
 const GITHUB_USERNAME = "vatsal30";
 const NOTES_REPO = "vatsal30/Obsidian_backup";
@@ -175,96 +176,147 @@ function extractExcerpt(content: string, maxLength = 200): string {
     .slice(0, maxLength);
 }
 
-// In-memory cache so one build or warm server doesn't refetch the vault for every page.
-// It expires with the same hourly window as the fetch cache, so new notes still appear.
-const NOTES_CACHE_MS = 60 * 60 * 1000;
-let _notesListCache: { at: number; notes: NoteMeta[] } | null = null;
-
-export async function getNotesList(): Promise<NoteMeta[]> {
-  if (_notesListCache && Date.now() - _notesListCache.at < NOTES_CACHE_MS) return _notesListCache.notes;
-
+/** Log why GitHub refused a call: status, rate-limit headers and GitHub's message (never the token). */
+async function describeGitHubFailure(what: string, res: Response): Promise<string> {
+  let message = "";
   try {
-    const headers = getHeaders(false);
-    const rawHeaders = getHeaders(true);
+    message = (await res.clone().json())?.message ?? "";
+  } catch {
+    /* not JSON */
+  }
+  const remaining = res.headers.get("x-ratelimit-remaining");
+  const reset = res.headers.get("x-ratelimit-reset");
+  const resetAt = reset ? new Date(Number(reset) * 1000).toISOString() : "";
+  return `[GitHub] ${what} failed: HTTP ${res.status}${message ? ` (${message})` : ""}${remaining !== null ? `, rate limit remaining ${remaining}${resetAt ? ` until ${resetAt}` : ""}` : ""}`;
+}
 
-    // 1. Fetch the full repo tree in one API call
-    const treeRes = await fetch(
-      `https://api.github.com/repos/${NOTES_REPO}/git/trees/HEAD?recursive=1`,
-      { headers, next: { revalidate: 3600 } },
-    );
+/** One GraphQL query that reads many files at once: f0..fN aliases on HEAD:<path>. */
+export function blobQuery(paths: string[]): string {
+  const fields = paths.map((p, i) => `f${i}: object(expression: ${JSON.stringify(`HEAD:${p}`)}) { ... on Blob { text } }`).join("\n    ");
+  const [owner, name] = NOTES_REPO.split("/");
+  return `query { repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) {\n    ${fields}\n  } }`;
+}
 
-    if (!treeRes.ok) {
-      if (treeRes.status === 404) {
-        console.warn(`[GitHub] Repository ${NOTES_REPO} not found or requires GITHUB_TOKEN.`);
+/** Pull f0..fN back out of a GraphQL reply, in the same order as the paths. */
+export function blobTexts(data: unknown, count: number): (string | null)[] {
+  const repo = (data as { data?: { repository?: Record<string, { text?: string | null } | null> } })?.data?.repository ?? {};
+  return Array.from({ length: count }, (_, i) => repo[`f${i}`]?.text ?? null);
+}
+
+const GRAPHQL_BATCH = 50;
+
+/**
+ * File bodies for many paths in a handful of requests. GraphQL reads 50 files per call;
+ * anything it can't return falls back to the REST contents API, a few at a time.
+ */
+async function fetchNoteBodies(paths: string[]): Promise<Map<string, string>> {
+  const bodies = new Map<string, string>();
+  for (let i = 0; i < paths.length; i += GRAPHQL_BATCH) {
+    const batch = paths.slice(i, i + GRAPHQL_BATCH);
+    try {
+      const res = await fetch("https://api.github.com/graphql", {
+        method: "POST",
+        headers: { ...getHeaders(false), "Content-Type": "application/json" },
+        body: JSON.stringify({ query: blobQuery(batch) }),
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        console.warn(await describeGitHubFailure("GraphQL note bodies", res));
+      } else {
+        blobTexts(await res.json(), batch.length).forEach((text, j) => {
+          if (text !== null) bodies.set(batch[j], text);
+        });
       }
-      throw new Error(`Failed to fetch repo tree: ${treeRes.status}`);
+    } catch (error) {
+      console.warn("[GitHub] GraphQL note bodies failed:", error);
     }
+  }
 
-    const treeData = await treeRes.json();
-
-    if (treeData.truncated) {
-      console.warn("[GitHub] Repo tree was truncated — vault exceeds 100,000 items.");
-    }
-
-    interface TreeItem { path: string; type: string; }
-
-    const mdFiles = (treeData.tree as TreeItem[]).filter(
-      (item) => item.type === "blob" && isPublishedNotePath(item.path),
-    );
-
-    const slugs = assignNoteSlugs(mdFiles.map((item) => item.path));
-    const categoryOf = canonicalCategories(mdFiles.map((item) => noteCategory(item.path)));
-
-    // 2. Fetch all file contents in parallel to extract real frontmatter metadata
-    const notes = await Promise.all(
-      mdFiles.map(async (item): Promise<NoteMeta | null> => {
-        const parts = item.path.split("/");
-        const category = categoryOf(noteCategory(item.path));
-        const fileName = parts[parts.length - 1].replace(/\.md$/, "");
-        const slug = slugs.get(item.path)!;
-
+  const missing = paths.filter((p) => !bodies.has(p));
+  for (let i = 0; i < missing.length; i += 8) {
+    await Promise.all(
+      missing.slice(i, i + 8).map(async (path) => {
         try {
-          const contentRes = await fetch(
-            contentsUrl(item.path),
-            { headers: rawHeaders, next: { revalidate: 3600 } },
-          );
-          if (!contentRes.ok) throw new Error(`HTTP ${contentRes.status}`);
-
-          const raw = await contentRes.text();
-          const { data, content } = matter(raw);
-          if (data["excalidraw-plugin"]) return null;
-
-          return {
-            slug,
-            title: data.title || fileName,
-            category,
-            date: data.date ? new Date(data.date).toISOString().split("T")[0] : "",
-            excerpt: extractExcerpt(content),
-            path: item.path,
-            tags: Array.isArray(data.tags) ? data.tags : undefined,
-          };
+          const res = await fetch(contentsUrl(path), { headers: getHeaders(true), cache: "no-store" });
+          if (res.ok) bodies.set(path, await res.text());
+          else console.warn(await describeGitHubFailure(`note ${path}`, res));
         } catch {
-          // Fall back to filename-derived metadata if fetch fails
-          return { slug, title: fileName, category, date: "", excerpt: "", path: item.path };
+          /* leave it out; the note still lists with its file name */
         }
       }),
     );
+  }
+  return bodies;
+}
 
-    const published = notes.filter((n): n is NoteMeta => n !== null);
+/**
+ * Builds the notes index from GitHub: one tree call plus a few GraphQL calls for the
+ * bodies. Throws on failure so a bad result is never cached.
+ */
+export async function buildNotesList(): Promise<NoteMeta[]> {
+  const treeRes = await fetch(`https://api.github.com/repos/${NOTES_REPO}/git/trees/HEAD?recursive=1`, {
+    headers: getHeaders(false),
+    cache: "no-store",
+  });
+  if (!treeRes.ok) {
+    throw new Error(await describeGitHubFailure("notes tree", treeRes));
+  }
+  const treeData = await treeRes.json();
+  if (treeData.truncated) console.warn("[GitHub] Repo tree was truncated: vault exceeds 100,000 items.");
 
-    // Sort: dated notes descending, undated notes alphabetically at the end
-    const sorted = published.sort((a, b) => {
-      if (!a.date && !b.date) return a.title.localeCompare(b.title);
-      if (!a.date) return 1;
-      if (!b.date) return -1;
-      return new Date(b.date).getTime() - new Date(a.date).getTime();
+  interface TreeItem { path: string; type: string; }
+  const mdFiles = (treeData.tree as TreeItem[]).filter((item) => item.type === "blob" && isPublishedNotePath(item.path));
+  const slugs = assignNoteSlugs(mdFiles.map((item) => item.path));
+  const categoryOf = canonicalCategories(mdFiles.map((item) => noteCategory(item.path)));
+  const bodies = await fetchNoteBodies(mdFiles.map((item) => item.path));
+
+  const notes: NoteMeta[] = [];
+  for (const item of mdFiles) {
+    const fileName = (item.path.split("/").pop() ?? "").replace(/\.md$/, "");
+    const slug = slugs.get(item.path)!;
+    const category = categoryOf(noteCategory(item.path));
+    const raw = bodies.get(item.path);
+    if (raw === undefined) {
+      notes.push({ slug, title: fileName, category, date: "", excerpt: "", path: item.path });
+      continue;
+    }
+    const { data, content } = matter(raw);
+    if (data["excalidraw-plugin"]) continue; // drawing data, not a readable note
+    notes.push({
+      slug,
+      title: data.title || fileName,
+      category,
+      date: data.date ? new Date(data.date).toISOString().split("T")[0] : "",
+      excerpt: extractExcerpt(content),
+      path: item.path,
+      tags: Array.isArray(data.tags) ? data.tags : undefined,
     });
+  }
 
-    _notesListCache = { at: Date.now(), notes: sorted };
-    return sorted;
+  // Dated notes newest first, undated notes alphabetically at the end.
+  return notes.sort((a, b) => {
+    if (!a.date && !b.date) return a.title.localeCompare(b.title);
+    if (!a.date) return 1;
+    if (!b.date) return -1;
+    return new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
+}
+
+// One shared copy of the index for every page and server, refreshed hourly. Before this,
+// each note page rebuilt it with ~265 GitHub calls, which ran into GitHub's rate limit.
+const cachedNotesList = unstable_cache(buildNotesList, ["notes-list-v2"], { revalidate: 3600, tags: ["notes"] });
+
+// Last good index in this server's memory, used if GitHub refuses a refresh.
+let _lastGoodNotes: NoteMeta[] | null = null;
+
+export async function getNotesList(): Promise<NoteMeta[]> {
+  try {
+    const notes = await cachedNotesList();
+    _lastGoodNotes = notes;
+    return notes;
   } catch (error) {
-    console.error("Error fetching notes:", error);
-    return [];
+    console.error(error instanceof Error ? error.message : error);
+    return _lastGoodNotes ?? [];
   }
 }
 

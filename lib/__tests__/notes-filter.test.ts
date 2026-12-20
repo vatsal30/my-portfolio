@@ -89,3 +89,50 @@ describe("canonicalCategories", () => {
     expect(pick("Go")).toBe("Go");
   });
 });
+
+describe("GitHub GraphQL batching", () => {
+  it("asks for each file under its own alias", async () => {
+    const { blobQuery } = await import("../github");
+    const q = blobQuery(["Learning/Go/a.md", 'Learning/Odd "name".md']);
+    expect(q).toContain('f0: object(expression: "HEAD:Learning/Go/a.md")');
+    expect(q).toContain('f1: object(expression: "HEAD:Learning/Odd \\"name\\".md")');
+    expect(q).toContain('repository(owner: "vatsal30", name: "Obsidian_backup")');
+  });
+
+  it("reads the texts back in order, null for anything missing", async () => {
+    const { blobTexts } = await import("../github");
+    expect(blobTexts({ data: { repository: { f0: { text: "a" }, f1: null, f2: { text: "c" } } } }, 3)).toEqual(["a", null, "c"]);
+    expect(blobTexts({ errors: [{}] }, 2)).toEqual([null, null]);
+  });
+});
+
+describe("buildNotesList", () => {
+  it("builds the index from one tree call and one GraphQL call", async () => {
+    const { buildNotesList } = await import("../github");
+    const calls: string[] = [];
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = (async (url: string) => {
+      calls.push(String(url));
+      if (String(url).includes("/git/trees/")) {
+        return new Response(JSON.stringify({ tree: [
+          { path: "Learning/Go/Channels.md", type: "blob" },
+          { path: "Learning/Go/drawing.excalidraw.md", type: "blob" },
+          { path: "Learning/SQL/Joins.md", type: "blob" },
+          { path: "Private/secret.md", type: "blob" },
+        ] }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ data: { repository: {
+        f0: { text: "---\ntitle: Go Channels\ndate: 2026-11-01\n---\nBody about channels." },
+        f1: { text: "Joins explained." },
+      } } }), { status: 200 });
+    }) as typeof fetch;
+    try {
+      const notes = await buildNotesList();
+      expect(calls.filter((c) => c.includes("graphql"))).toHaveLength(1);
+      expect(calls).toHaveLength(2); // one tree call, one GraphQL call, no per-file calls
+      expect(notes.map((n) => [n.title, n.category, n.date])).toEqual([["Go Channels", "Go", "2026-11-01"], ["Joins", "SQL", ""]]);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
+});
