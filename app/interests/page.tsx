@@ -1,3 +1,4 @@
+import Link from "next/link";
 import LLMWrapper from "@/components/LLMWrapper";
 import { pageMetadata } from "@/lib/seo";
 import { PageHeader, SectionHeader } from "@/components/ui/Liner";
@@ -53,6 +54,12 @@ My gaming backlog is maintained in a local 'games.md' file. At build/request tim
                         intro="What I'm listening to, watching and playing, kept like a changelog. It updates itself from Spotify, AniList, TMDB and my games list."
                     />
                     <NowPlayingStatus />
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                        Looking for something to watch?{" "}
+                        <Link href="/interests/ratings" className="font-medium text-purple-700 underline-offset-4 hover:underline dark:text-purple-300">
+                            See my ratings of popular films and anime
+                        </Link>
+                    </p>
                 </div>
 
                 <section aria-labelledby="log-heading">
