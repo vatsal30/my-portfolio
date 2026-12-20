@@ -17,6 +17,7 @@ export async function getAniListCurrentlyWatching(username: string): Promise<Med
                 large
               }
               siteUrl
+              episodes
             }
             score
             progress
@@ -56,6 +57,7 @@ export async function getAniListCurrentlyWatching(username: string): Promise<Med
         title: { romaji: string; english: string | null };
         coverImage: { large: string };
         siteUrl: string;
+        episodes: number | null;
       };
       score: number;
       progress: number;
@@ -79,7 +81,9 @@ export async function getAniListCurrentlyWatching(username: string): Promise<Med
           (entry.status ? entry.status.charAt(0) + entry.status.slice(1).toLowerCase() : `Ep ${entry.progress}`),
       url: entry.media.siteUrl,
       imageUrl: entry.media.coverImage?.large,
-      rating: entry.score || undefined
+      rating: entry.score || undefined,
+      status: entry.status,
+      progress: { current: entry.progress ?? 0, total: entry.media.episodes ?? undefined },
     })).sort((a, b) => {
       // Sort by rating descending
       return (Number(b.rating) || 0) - (Number(a.rating) || 0);

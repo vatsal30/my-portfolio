@@ -69,3 +69,28 @@ export async function getInterests(): Promise<InterestShelf[]> {
         { id: "games", label: "Games", verb: "Playing", source: "games list", items: getGamesData() },
     ];
 }
+
+export interface GearItem {
+    name: string;
+    kind: "console" | "camera" | "coffee" | "books" | "server" | "music";
+    note?: string;
+}
+export interface Achievement {
+    title: string;
+    detail: string;
+    icon?: string;
+}
+
+/** Gear and hand-written achievements from content/interests.md. */
+export function getProfileExtras(): { gear: GearItem[]; achievements: Achievement[] } {
+    try {
+        const raw = fs.readFileSync(path.join(process.cwd(), "content", "interests.md"), "utf8");
+        const { data } = matter(raw);
+        return {
+            gear: Array.isArray(data.gear) ? data.gear : [],
+            achievements: Array.isArray(data.achievements) ? data.achievements : [],
+        };
+    } catch {
+        return { gear: [], achievements: [] };
+    }
+}
